@@ -42,11 +42,18 @@ def timeline(country, snapshots):
                             or not set(seat['sources']).issubset(data['sources'])):
                         raise ValueError(f'Inconsistent additional seat for {key}')
                     dates.append((seat['effective_on'], 'additional_seat', 'additional_seat', seat))
-            elif collection == 'elections' and 'runoff' in row.get('mixed_member', {}):
-                runoff = row['mixed_member']['runoff']['election_date']
-                if runoff <= row['election_date']:
-                    raise ValueError(f'Inconsistent runoff date for {key}')
-                dates.append((runoff, 'parliamentary_runoff', 'mixed_member', None))
+            elif collection == 'elections' and 'mixed_member' in row:
+                tiers = row['mixed_member']
+                rerun = tiers.get('rerun', {})
+                previous = row['election_date']
+                for kind, day in [('runoff', tiers.get('runoff', {}).get('election_date')),
+                                  ('rerun', rerun.get('election_date')),
+                                  ('rerun_runoff', rerun.get('runoff_date'))]:
+                    if day is not None:
+                        if day <= previous:
+                            raise ValueError(f'Inconsistent {kind} date for {key}')
+                        dates.append((day, 'parliamentary_' + kind, 'mixed_member', None))
+                        previous = day
             if collection == 'parties':
                 if 'merged_into' in row:
                     dates.append((row['merged_into'].get('effective_on'), 'party_merger', 'merged_into', None))
