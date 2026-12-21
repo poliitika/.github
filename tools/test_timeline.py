@@ -28,6 +28,17 @@ class TimelineTest(unittest.TestCase):
         self.assertEqual(events[1]['record_id'], key)
         self.assertNotIn('term_id', events[1])
 
+    def test_runoff_uses_original_election_without_a_second_term(self):
+        runoff = {'election_date': '2024-01-08'}
+        self.election['mixed_member'] = {'runoff': runoff}
+        first, second = [e for e in timeline('lv', self.data)['events'] if e['collection'] == 'elections']
+        self.assertEqual((second['date'], second['type']), ('2024-01-08', 'parliamentary_runoff'))
+        self.assertEqual(second['record_id'], first['record_id'])
+        self.assertNotIn('term_id', second)
+        runoff['election_date'] = first['date']
+        with self.assertRaisesRegex(ValueError, 'runoff date'):
+            timeline('lv', self.data)
+
     def test_municipal_poll_does_not_start_a_parliamentary_term(self):
         key = 'lv:election:municipal:2024'
         self.data['elections']['elections'][key] = {'election_date': '2024-06-08', 'municipalities': 42}
