@@ -7,10 +7,11 @@ Country-specific data in a common JSON format. Start with a dataset and a two-le
 | [Political parties](https://github.com/poliitika/parties) | [Registered and deregistered parties](https://github.com/poliitika/parties/blob/main/data/ee.json) | `ee:reg:80043147` |
 | [Parliaments](https://github.com/poliitika/parliaments) | [Terms of the Riigikogu](https://github.com/poliitika/parliaments/blob/main/data/ee.json) | `ee:parliament:15` |
 | [Governments](https://github.com/poliitika/governments) | [National cabinets](https://github.com/poliitika/governments/blob/main/data/ee.json) | `ee:government:54` |
+| [Elections](https://github.com/poliitika/elections) | [Riigikogu, European Parliament and municipal council elections](https://github.com/poliitika/elections/blob/main/data/ee.json) | `ee:election:municipal:2025` |
 
 ## Using data in production
 
-Choose a [versioned release](https://github.com/poliitika/.github/blob/main/docs/RELEASES.md) per dataset. Download only the countries you need at build time, verify their SHA-256 checksums and read the files locally. Each dataset's `docs/USAGE.md` has PHP, Node.js and Python examples.
+Choose a [versioned release](https://github.com/poliitika/.github/blob/main/docs/RELEASES.md) per dataset. For datasets without a first release, pin a reviewed commit instead of tracking `main`. Download only the countries you need at build time, verify their SHA-256 checksums and read the files locally. Each dataset's `docs/USAGE.md` has PHP, Node.js and Python examples.
 
 ## Reading and contributing data
 
