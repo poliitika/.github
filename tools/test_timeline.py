@@ -52,6 +52,16 @@ class TimelineTest(unittest.TestCase):
                 timeline('lv', self.data)
             period['start_date'] = original
 
+    def test_party_name_changes_use_only_verified_end_dates(self):
+        source = 'https://example.org/card'
+        old = {'name': 'A', 'start_date': '2000-01-01', 'end_date': '2002-03-04'}
+        party = {'name': 'C', 'registry_source': source, 'former_names': [old, {'name': 'B'}]}
+        self.data['parties'] = {'country_code': 'lv', 'retrieved_on': '2025-01-01', 'sources': [source],
+                                'parties': {'lv:reg:A': party}}
+        events = [e for e in timeline('lv', self.data)['events'] if e['collection'] == 'parties']
+        self.assertEqual([(e['date'], e['type'], e['previous_name']) for e in events],
+                         [('2002-03-04', 'party_name_change', 'A')])
+
     def test_party_merger_and_deletion_are_distinct(self):
         source = 'https://example.org/card'
         link = {'party_id': 'lv:reg:B', 'kind': 'absorption', 'source': source, 'effective_on': '2024-01-02'}

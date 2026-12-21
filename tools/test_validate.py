@@ -22,6 +22,17 @@ class ValidationTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'wrong country prefix'):
                 validate(repo)
 
+    def test_former_name_periods(self):
+        first = {'name': 'A', 'start_date': '2000-01-01', 'end_date': '2005-01-01'}
+        second = {'name': 'B', 'start_date': '2005-01-01', 'end_date': '2010-01-01'}
+        party = {'registered_on': '2000-01-01', 'former_names': [first, second]}
+        data = {'parties': {'lv:reg:A': party}, 'retrieved_on': '2021-01-01'}
+        check_party_history(data)
+        for start in ('2004-01-01', '2010-01-01'):
+            second['start_date'] = start
+            with self.assertRaisesRegex(ValueError, 'former name dates'):
+                check_party_history(data)
+
     def test_party_history(self):
         source = 'https://example.org/card'
         link = {'party_id': 'lv:reg:B', 'kind': 'absorption', 'source': source, 'effective_on': '2020-02-01'}

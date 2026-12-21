@@ -28,8 +28,11 @@ def timeline(country, snapshots):
         sources[collection] = {k: data[k] for k in ('retrieved_on', 'sources')}
         for key, row in data[collection].items():
             dates = [(row.get(field), kind, field, None) for field, kind in fields.items()]
-            if collection == 'parties' and 'merged_into' in row:
-                dates.append((row['merged_into'].get('effective_on'), 'party_merger', 'merged_into', None))
+            if collection == 'parties':
+                if 'merged_into' in row:
+                    dates.append((row['merged_into'].get('effective_on'), 'party_merger', 'merged_into', None))
+                for name in row.get('former_names', []):
+                    dates.append((name.get('end_date'), 'party_name_change', 'former_names', name))
             if collection == 'governments' and row.get('coalitions'):
                 periods = row['coalitions']
                 starts = [period['start_date'] for period in periods]
@@ -54,7 +57,9 @@ def timeline(country, snapshots):
                 elif collection == 'parties':
                     event['sources'] = [row['registry_source']]
                     flags.extend(f for f in row.get('flags', []) if f.get('field') == 'registry_source')
-                if period:
+                if kind == 'party_name_change':
+                    event['previous_name'] = period['name']
+                elif period:
                     event['partners'] = period['partners']
                     event['sources'] = period['sources']
                     if kind == 'government_start':

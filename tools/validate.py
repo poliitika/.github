@@ -33,6 +33,13 @@ def check_party_history(data):
             raise ValueError(f'Inconsistent register dates for {key}')
         if 'registry_source' in row and row['registry_source'] not in data['sources']:
             raise ValueError(f'Unlisted registry source for {key}')
+        boundary = start
+        for name in row.get('former_names', []):
+            if 'start_date' not in name:
+                continue
+            if not boundary <= name['start_date'] < name['end_date'] <= end:
+                raise ValueError(f'Inconsistent former name dates for {key}')
+            boundary = name['end_date']
         seen = set()
         current = key
         while 'merged_into' in parties[current]:
