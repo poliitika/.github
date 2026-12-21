@@ -28,6 +28,20 @@ class TimelineTest(unittest.TestCase):
         self.assertEqual(events[1]['record_id'], key)
         self.assertNotIn('term_id', events[1])
 
+    def test_later_seat_is_not_another_election(self):
+        key = 'lv:election:european-parliament:2024'
+        seat = {'party_id': 'lv:reg:A', 'sources': ['https://example.org'], 'effective_on': '2024-12-01'}
+        row = {'election_date': '2024-06-08', 'additional_seat': seat, 'results': {'parties': {'lv:reg:A': {}}}}
+        self.data['elections']['elections'][key] = row
+        events = [e for e in timeline('lv', self.data)['events'] if e['record_id'] == key]
+        self.assertEqual([e['type'] for e in events], ['european_parliament_election', 'additional_seat'])
+        self.assertEqual(events[1]['party_id'], 'lv:reg:A')
+        self.assertEqual(events[1]['sources'], seat['sources'])
+        for change in [dict(effective_on='2024-06-08'), dict(party_id='lv:reg:B'), dict(sources=['https://other.org'])]:
+            row['additional_seat'] = {**seat, **change}
+            with self.assertRaisesRegex(ValueError, 'additional seat'):
+                timeline('lv', self.data)
+
     def test_calendar_and_handover(self):
         self.term['flags'] = [{'field': 'start_date'}]
         self.election['flags'] = [{'field': 'districts'}]

@@ -30,6 +30,12 @@ def timeline(country, snapshots):
             dates = [(row.get(field), kind, field, None) for field, kind in fields.items()]
             if collection == 'elections' and key.startswith(country + ':election:european-parliament:'):
                 dates = [(row['election_date'], 'european_parliament_election', 'election_date', None)]
+                if 'additional_seat' in row:
+                    seat = row['additional_seat']
+                    if (seat['effective_on'] <= row['election_date'] or seat['party_id'] not in row.get('results', {}).get('parties', {})
+                            or not set(seat['sources']).issubset(data['sources'])):
+                        raise ValueError(f'Inconsistent additional seat for {key}')
+                    dates.append((seat['effective_on'], 'additional_seat', 'additional_seat', seat))
             if collection == 'parties':
                 if 'merged_into' in row:
                     dates.append((row['merged_into'].get('effective_on'), 'party_merger', 'merged_into', None))
@@ -61,6 +67,9 @@ def timeline(country, snapshots):
                     flags.extend(f for f in row.get('flags', []) if f.get('field') == 'registry_source')
                 if kind == 'party_name_change':
                     event['previous_name'] = period['name']
+                elif kind == 'additional_seat':
+                    event['party_id'] = period['party_id']
+                    event['sources'] = period['sources']
                 elif period:
                     event['partners'] = period['partners']
                     event['sources'] = period['sources']
