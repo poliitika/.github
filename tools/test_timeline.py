@@ -52,6 +52,23 @@ class TimelineTest(unittest.TestCase):
                 timeline('lv', self.data)
             period['start_date'] = original
 
+    def test_party_merger_and_deletion_are_distinct(self):
+        source = 'https://example.org/card'
+        link = {'party_id': 'lv:reg:B', 'kind': 'absorption', 'source': source, 'effective_on': '2024-01-02'}
+        predecessor = {'registered_on': '2000-01-01', 'deregistered_on': '2024-01-04',
+                       'registry_source': source, 'merged_into': link, 'flags': [{'field': 'merged_into'}]}
+        self.data['parties'] = {'country_code': 'lv', 'retrieved_on': '2025-01-01', 'sources': [source],
+                                'parties': {'lv:reg:A': predecessor, 'lv:reg:B': {'name': 'B'}}}
+        events = [e for e in timeline('lv', self.data)['events'] if e['collection'] == 'parties']
+        self.assertEqual([e['type'] for e in events], ['party_registration', 'party_merger', 'party_deregistration'])
+        self.assertEqual(events[1]['successor_id'], 'lv:reg:B')
+        self.assertEqual(events[1]['date'], '2024-01-02')
+        self.assertEqual(events[1]['flags'], predecessor['flags'])
+        self.assertEqual(events[2]['date'], '2024-01-04')
+        self.assertNotIn('flags', events[2])
+        del link['effective_on']
+        self.assertFalse(any(e['type'] == 'party_merger' for e in timeline('lv', self.data)['events']))
+
     def test_reject_inconsistent_inputs(self):
         with self.assertRaises(ValueError):
             timeline('ee', self.data)

@@ -1,4 +1,4 @@
-"""Derive a country timeline from three validated institutional snapshots."""
+"""Derive a country timeline from validated institutional snapshots."""
 
 import argparse
 import json
@@ -18,13 +18,18 @@ DATES = {
 def timeline(country, snapshots):
     events = []
     sources = {}
-    for collection, fields in DATES.items():
+    collections = dict(DATES)
+    if 'parties' in snapshots:
+        collections['parties'] = {'registered_on': 'party_registration', 'deregistered_on': 'party_deregistration'}
+    for collection, fields in collections.items():
         data = snapshots[collection]
         if data['country_code'] != country:
             raise ValueError('Mismatched country')
         sources[collection] = {k: data[k] for k in ('retrieved_on', 'sources')}
         for key, row in data[collection].items():
-            dates = [(row[field], kind, field, None) for field, kind in fields.items()]
+            dates = [(row.get(field), kind, field, None) for field, kind in fields.items()]
+            if collection == 'parties' and 'merged_into' in row:
+                dates.append((row['merged_into'].get('effective_on'), 'party_merger', 'merged_into', None))
             if collection == 'governments' and row.get('coalitions'):
                 periods = row['coalitions']
                 starts = [period['start_date'] for period in periods]
@@ -41,6 +46,14 @@ def timeline(country, snapshots):
                 event = {'date': day, 'type': kind, 'record_id': key, 'collection': collection,
                          'scheduled': day > data['retrieved_on']}
                 flags = [f for f in row.get('flags', []) if f.get('field', field) == field]
+                if kind == 'party_merger':
+                    merger = row['merged_into']
+                    event['successor_id'] = merger['party_id']
+                    event['kind'] = merger['kind']
+                    event['sources'] = [merger['source']]
+                elif collection == 'parties':
+                    event['sources'] = [row['registry_source']]
+                    flags.extend(f for f in row.get('flags', []) if f.get('field') == 'registry_source')
                 if period:
                     event['partners'] = period['partners']
                     event['sources'] = period['sources']
@@ -65,8 +78,10 @@ def build(root, country):
     if not re.fullmatch('[a-z]{2}', country):
         raise ValueError('Expected a two-letter lowercase country code')
     snapshots = {}
-    for name in ('elections', 'parliaments', 'governments'):
+    for name in ('elections', 'parliaments', 'governments', 'parties'):
         repo = root / name
+        if name == 'parties' and not (repo / 'data' / f'{country}.json').is_file():
+            continue
         collection, validator = validator_for(repo)
         snapshots[collection] = load_snapshot(repo / 'data' / f'{country}.json', collection, validator)
     return timeline(country, snapshots)

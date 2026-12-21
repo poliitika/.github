@@ -19,8 +19,9 @@ With matching local `elections`, `parliaments` and `governments` checkouts along
 python3 -B .github/tools/timeline.py ee
 ```
 
-The command validates the three country snapshots and writes JSON to standard output. It does not update any repository. `inputs` contains each collection's `retrieved_on` and `sources`. `events` is ordered by date, type and record ID. Use `collection` and `record_id` to find the original record. Relevant `flags` follow the event.
+The command validates the three country snapshots and, when available, the sibling `parties` snapshot for the same country. It writes JSON to standard output. It does not update any repository. `inputs` contains each collection's `retrieved_on` and `sources`. `events` is ordered by date, type and record ID. Use `collection` and `record_id` to find the original record. Relevant `flags` follow the event.
 
+- `party_registration` and `party_deregistration` are legal entity register dates. `party_merger` records a dated successor link, one event per predecessor. Use `successor_id` and `kind` to distinguish a new entity from an absorption. Merger and deletion dates can differ. Undated links do not generate events.
 - `parliamentary_election` includes `term_id`. A matching term must exist and its polling date, if given, must agree. Polling day is not emitted twice.
 - `parliament_calendar_start` and `parliament_calendar_end` are session calendar boundaries, not legal mandate dates.
 - `government_start` and `government_end` preserve both sides of a handover on the same date. Unknown end dates generate no event.
