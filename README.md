@@ -9,7 +9,7 @@ python3 .github/tools/validate.py parties parliaments governments
 python3 -B -m unittest discover -s .github/tools
 ```
 
-The validator uses each repository's `<collection>.schema.json` and checks every `data/<country_code>.json`. It also rejects duplicate keys, mismatched country prefixes and reversed date ranges. Person UUIDs are global: the country prefix check applies to their candidacy references instead. Source accuracy and the actual assignment of ISO codes still require review.
+The validator uses each repository's `<collection>.schema.json` and checks every `data/<country_code>.json`. It also rejects duplicate keys, mismatched country prefixes and reversed date ranges. For party histories, it checks register dates, evidence URLs against the source list, successor references and cycles. Undated mergers require a field-specific flag. Person UUIDs are global: the country prefix check applies to their candidacy references instead. Source accuracy and the actual assignment of ISO codes still require review.
 
 ## Institutional timeline
 

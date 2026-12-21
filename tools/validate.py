@@ -24,6 +24,39 @@ def validator_for(repo):
     return collection, validator
 
 
+def check_party_history(data):
+    parties = data['parties']
+    for key, row in parties.items():
+        start = row.get('registered_on', '')
+        end = row.get('deregistered_on', data['retrieved_on'])
+        if not start <= end <= data['retrieved_on']:
+            raise ValueError(f'Inconsistent register dates for {key}')
+        if 'registry_source' in row and row['registry_source'] not in data['sources']:
+            raise ValueError(f'Unlisted registry source for {key}')
+        seen = set()
+        current = key
+        while 'merged_into' in parties[current]:
+            seen.add(current)
+            merger = parties[current]['merged_into']
+            current = merger['party_id']
+            if current not in parties or current in seen:
+                raise ValueError(f'Invalid successor chain for {key}')
+        if 'merged_into' not in row:
+            continue
+        merger = row['merged_into']
+        if merger['source'] not in data['sources']:
+            raise ValueError(f'Unlisted merger source for {key}')
+        if 'effective_on' not in merger:
+            if not any(f.get('field') == 'merged_into' for f in row.get('flags', [])):
+                raise ValueError(f'Unexplained missing merger date for {key}')
+            continue
+        day = merger['effective_on']
+        target = parties[merger['party_id']]
+        if (not start <= day <= end or day < target.get('registered_on', '')
+                or ('deregistered_on' in target and day >= target['deregistered_on'])):
+            raise ValueError(f'Inconsistent merger date for {key}')
+
+
 def load_snapshot(path, collection, validator):
     data = json.loads(path.read_text(encoding='utf-8'), object_pairs_hook=unique)
     if collection in ('people', 'candidacies'):
@@ -46,6 +79,8 @@ def load_snapshot(path, collection, validator):
                 raise ValueError(f'{path}: future flag check on {label}')
         if record.get('end_date') and date.fromisoformat(record['end_date']) < date.fromisoformat(record['start_date']):
             raise ValueError(f'{path}: end before start on {label}')
+    if collection == 'parties':
+        check_party_history(data)
     return data
 
 

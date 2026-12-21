@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from validate import validate
+from validate import check_party_history, validate
 
 
 class ValidationTest(unittest.TestCase):
@@ -21,6 +21,28 @@ class ValidationTest(unittest.TestCase):
             path.write_text(json.dumps(data))
             with self.assertRaisesRegex(ValueError, 'wrong country prefix'):
                 validate(repo)
+
+    def test_party_history(self):
+        source = 'https://example.org/card'
+        link = {'party_id': 'lv:reg:B', 'kind': 'absorption', 'source': source, 'effective_on': '2020-02-01'}
+        old = {'registered_on': '2000-01-01', 'deregistered_on': '2020-02-02', 'merged_into': link}
+        successor = {'registered_on': '2010-01-01'}
+        data = {'parties': {'lv:reg:A': old, 'lv:reg:B': successor}, 'retrieved_on': '2021-01-01', 'sources': [source]}
+        check_party_history(data)
+        for change in [dict(party_id='lv:reg:A'), dict(party_id='lv:reg:C'), dict(source='https://example.org/other'),
+                       dict(effective_on='2009-01-01'), dict(effective_on='2020-02-03')]:
+            old['merged_into'] = {**link, **change}
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                check_party_history(data)
+        old['merged_into'] = link
+        del link['effective_on']
+        with self.assertRaisesRegex(ValueError, 'missing merger date'):
+            check_party_history(data)
+        old['flags'] = [{'field': 'merged_into'}]
+        check_party_history(data)
+        successor['merged_into'] = dict(link, party_id='lv:reg:A')
+        with self.assertRaisesRegex(ValueError, 'successor chain'):
+            check_party_history(data)
 
     def test_country_and_date_consistency(self):
         with TemporaryDirectory() as directory:
