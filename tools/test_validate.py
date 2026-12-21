@@ -7,6 +7,21 @@ from validate import validate
 
 
 class ValidationTest(unittest.TestCase):
+    def test_person_ids_are_global_but_candidacies_are_local(self):
+        with TemporaryDirectory() as directory:
+            repo = Path(directory)
+            (repo / 'people.schema.json').write_text('{}')
+            (repo / 'data').mkdir()
+            path = repo / 'data' / 'lv.json'
+            person = {'candidacy_ids': ['lv:candidacy:example']}
+            data = {'country_code': 'lv', 'people': {'global-id': person}}
+            path.write_text(json.dumps(data))
+            validate(repo)
+            person['candidacy_ids'].append('ee:candidacy:example')
+            path.write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError, 'wrong country prefix'):
+                validate(repo)
+
     def test_country_and_date_consistency(self):
         with TemporaryDirectory() as directory:
             repo = Path(directory)

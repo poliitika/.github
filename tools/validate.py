@@ -26,19 +26,26 @@ def validate(repo):
         raise ValueError(f'{repo}: no country snapshots')
     for path in files:
         data = json.loads(path.read_text(encoding='utf-8'), object_pairs_hook=unique)
-        validator.validate(data)
+        if collection in ('people', 'candidacies'):
+            if not validator.is_valid(data):
+                raise ValueError(f'{path}: invalid snapshot')
+        else:
+            validator.validate(data)
         if data['country_code'] != path.stem:
             raise ValueError(f'{path}: wrong country_code')
         for key, record in data[collection].items():
-            if not key.startswith(path.stem + ':'):
-                raise ValueError(f'{path}: wrong country prefix on {key}')
+            # Person UUIDs are global; only their candidacy references are country-specific.
+            links = record['candidacy_ids'] if collection == 'people' else [key]
+            if any(not link.startswith(path.stem + ':') for link in links):
+                raise ValueError(f'{path}: wrong country prefix')
+            label = collection if collection in ('people', 'candidacies') else key
             for flag in record.get('flags', []):
                 if 'field' in flag and flag['field'] not in record:
-                    raise ValueError(f'{path}: flag refers to a missing field on {key}')
+                    raise ValueError(f'{path}: flag refers to a missing field on {label}')
                 if date.fromisoformat(flag['checked_on']) > date.today():
-                    raise ValueError(f'{path}: future flag check on {key}')
+                    raise ValueError(f'{path}: future flag check on {label}')
             if record.get('end_date') and date.fromisoformat(record['end_date']) < date.fromisoformat(record['start_date']):
-                raise ValueError(f'{path}: end before start on {key}')
+                raise ValueError(f'{path}: end before start on {label}')
         print(f'{path}: {len(data[collection])} {collection}')
 
 
