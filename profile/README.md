@@ -25,7 +25,9 @@ Found a discrepancy? Check the record's optional `flags` for unresolved question
 
 ## People and privacy
 
-These datasets describe institutions. The following limits apply to all datasets, including offices, membership and events:
+[People](https://github.com/poliitika/people) and [Candidacies](https://github.com/poliitika/candidacies) provide schemas, import tools and validation checks, not individual records. See the [Estonian Riigikogu coverage report](https://github.com/poliitika/people/blob/main/docs/COVERAGE.md) for counts and unresolved discrepancies.
+
+The following limits apply to all datasets, including offices, membership and events:
 
 1. Only consider people whose candidacy in a public election is documented by an official electoral source. Keep a reference to the election and evidence. An office, party membership or a matching name is insufficient. Omit uncertain matches.
 2. Do not retain any information about non-candidates, including in free text, raw files, logs or Git history. Record an office and its dates without the officeholder if necessary. Do not download party membership lists for filtering.
