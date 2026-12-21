@@ -69,6 +69,23 @@ class TimelineTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'referendum'):
                 timeline('lv', self.data)
 
+    def test_term_boundaries_without_government_data(self):
+        del self.data['governments']
+        self.term['date_basis'] = 'first_sitting'
+        self.term['flags'] = [{'field': 'date_basis'}]
+        result = timeline('lv', self.data)
+        self.assertNotIn('governments', result['inputs'])
+        election, start, end = result['events']
+        self.assertEqual(election['term_id'], start['record_id'])
+        self.assertEqual([start['type'], end['type']], ['parliament_term_start', 'parliament_term_end'])
+        for event in (start, end):
+            self.assertEqual(event['date_basis'], 'first_sitting')
+            self.assertEqual(event['flags'], self.term['flags'])
+        self.term.update(date_basis='result_confirmation', end_date=None)
+        events = timeline('lv', self.data)['events']
+        self.assertEqual(len(events), 2)
+        self.assertEqual(events[1]['date_basis'], 'result_confirmation')
+
     def test_calendar_and_handover(self):
         self.term['flags'] = [{'field': 'start_date'}]
         self.election['flags'] = [{'field': 'districts'}]

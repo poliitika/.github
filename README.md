@@ -13,20 +13,20 @@ The validator uses each repository's `<collection>.schema.json` and checks every
 
 ## Institutional timeline
 
-With matching local `elections`, `parliaments` and `governments` checkouts alongside this repository, run from their parent directory:
+With matching local `elections` and `parliaments` checkouts alongside this repository, run from their parent directory:
 
 ```sh
 python3 -B .github/tools/timeline.py ee
 ```
 
-The command validates the three country snapshots and includes `parties` and `referendums` independently when their country files are available. It writes JSON to standard output. It does not update any repository. `inputs` contains each collection's `retrieved_on` and `sources`. `events` is ordered by date, type and record ID. Use `collection` and `record_id` to find the original record. Relevant `flags` follow the event.
+The command validates both country snapshots and includes `governments`, `parties` and `referendums` independently when their country files are available. An absent collection is not evidence that no events took place. Check `inputs` for coverage. It writes JSON to standard output. It does not update any repository. `inputs` contains each collection's `retrieved_on` and `sources`. `events` is ordered by date, type and record ID. Use `collection` and `record_id` to find the original record. Relevant `flags` follow the event.
 
 - `party_registration` and `party_deregistration` are legal entity register dates. `party_merger` records a dated successor link, one event per predecessor. Use `successor_id` and `kind` to distinguish a new entity from an absorption. Merger and deletion dates can differ. `party_name_change` gives the `previous_name` on the date it was replaced, without guessing a ballot label. Undated links and names do not generate events.
 - `parliamentary_election` includes `term_id`. A matching term must exist and its polling date, if given, must agree. Polling day is not emitted twice.
 - `european_parliament_election` records the country's polling day in a European Parliament election. It does not start a national parliamentary term. A separately effective `additional_seat` carries the original election ID, `party_id` and supporting `sources`.
 - `municipal_election` records the regular polling day once for all participating councils. It does not imply a common date for the first council meetings.
 - `referendum` represents one polling day. Look up each `question_ids` entry in the record's `questions` map. The IDs are sorted, not ranked. Never sum participants across questions.
-- `parliament_calendar_start` and `parliament_calendar_end` are session calendar boundaries, not legal mandate dates.
+- `parliament_calendar_start` and `parliament_calendar_end` are session calendar boundaries, not legal mandate dates. `parliament_term_start` and `parliament_term_end` use the legislature's documented boundary: `date_basis` distinguishes a first sitting from confirmation of results.
 - `government_start` and `government_end` preserve both sides of a handover on the same date. Unknown end dates generate no event.
 - When the cabinet includes coalition history, `government_start` carries the initial `partners` and their `sources`. A subsequent `coalition_change` gives the new full set under the same cabinet ID. Missing history does not mean a nonpartisan government.
 

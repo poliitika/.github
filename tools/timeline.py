@@ -19,6 +19,8 @@ def timeline(country, snapshots):
     events = []
     sources = {}
     collections = dict(DATES)
+    if 'governments' not in snapshots:
+        del collections['governments']
     if 'parties' in snapshots:
         collections['parties'] = {'registered_on': 'party_registration', 'deregistered_on': 'party_deregistration'}
     if 'referendums' in snapshots:
@@ -61,6 +63,11 @@ def timeline(country, snapshots):
                 event = {'date': day, 'type': kind, 'record_id': key, 'collection': collection,
                          'scheduled': day > data['retrieved_on']}
                 flags = [f for f in row.get('flags', []) if f.get('field', field) == field]
+                if collection == 'terms' and 'date_basis' in row:
+                    event['date_basis'] = row['date_basis']
+                    if row['date_basis'] != 'session_calendar':
+                        event['type'] = 'parliament_term_start' if field == 'start_date' else 'parliament_term_end'
+                    flags.extend(f for f in row.get('flags', []) if f.get('field') == 'date_basis')
                 if kind == 'referendum':
                     if key != f'{country}:referendum:{day}' or not set(row['sources']).issubset(data['sources']):
                         raise ValueError(f'Inconsistent referendum for {key}')
@@ -104,8 +111,8 @@ def build(root, country):
     if not re.fullmatch('[a-z]{2}', country):
         raise ValueError('Expected a two-letter lowercase country code')
     snapshots = {}
-    optional = ('parties', 'referendums')
-    for name in ('elections', 'parliaments', 'governments', *optional):
+    optional = ('governments', 'parties', 'referendums')
+    for name in ('elections', 'parliaments', *optional):
         repo = root / name
         path = repo / 'data' / f'{country}.json'
         if name in optional and not path.is_file():
