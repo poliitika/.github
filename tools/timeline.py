@@ -28,6 +28,8 @@ def timeline(country, snapshots):
         sources[collection] = {k: data[k] for k in ('retrieved_on', 'sources')}
         for key, row in data[collection].items():
             dates = [(row.get(field), kind, field, None) for field, kind in fields.items()]
+            if collection == 'elections' and key.startswith(country + ':election:european-parliament:'):
+                dates = [(row['election_date'], 'european_parliament_election', 'election_date', None)]
             if collection == 'parties':
                 if 'merged_into' in row:
                     dates.append((row['merged_into'].get('effective_on'), 'party_merger', 'merged_into', None))
@@ -64,7 +66,7 @@ def timeline(country, snapshots):
                     event['sources'] = period['sources']
                     if kind == 'government_start':
                         flags.extend(f for f in row.get('flags', []) if f.get('field') == 'start_date')
-                if collection == 'elections':
+                if kind == 'parliamentary_election':
                     term_id = row['term_id']
                     term = snapshots['terms']['terms'].get(term_id)
                     if term is None or term.get('election_date', day) != day:

@@ -20,6 +20,14 @@ class TimelineTest(unittest.TestCase):
                 'lv:government:2': {'start_date': '2024-02-01', 'end_date': None}}),
         }
 
+    def test_two_elections_in_one_year(self):
+        key = 'lv:election:european-parliament:2024'
+        self.data['elections']['elections'][key] = {'election_date': '2024-06-08'}
+        events = [e for e in timeline('lv', self.data)['events'] if e['collection'] == 'elections']
+        self.assertEqual([e['type'] for e in events], ['parliamentary_election', 'european_parliament_election'])
+        self.assertEqual(events[1]['record_id'], key)
+        self.assertNotIn('term_id', events[1])
+
     def test_calendar_and_handover(self):
         self.term['flags'] = [{'field': 'start_date'}]
         self.election['flags'] = [{'field': 'districts'}]
