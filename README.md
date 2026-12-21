@@ -24,6 +24,7 @@ The command validates the three country snapshots and writes JSON to standard ou
 - `parliamentary_election` includes `term_id`. A matching term must exist and its polling date, if given, must agree. Polling day is not emitted twice.
 - `parliament_calendar_start` and `parliament_calendar_end` are session calendar boundaries, not legal mandate dates.
 - `government_start` and `government_end` preserve both sides of a handover on the same date. Unknown end dates generate no event.
+- When the cabinet includes coalition history, `government_start` carries the initial `partners` and their `sources`. A subsequent `coalition_change` gives the new full set under the same cabinet ID. Missing history does not mean a nonpartisan government.
 
 `scheduled: true` means the date was after its source snapshot, even if the date has since passed. A past date alone does not confirm that an event occurred. Fix errors in the source dataset and regenerate the timeline instead of editing a second calendar.
 

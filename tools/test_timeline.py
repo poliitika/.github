@@ -30,6 +30,28 @@ class TimelineTest(unittest.TestCase):
         self.assertEqual([e['type'] for e in events if 'flags' in e], ['parliament_calendar_start'])
         self.assertEqual([e['type'] for e in events if e['scheduled']], ['parliament_calendar_end'])
 
+    def test_coalition_change_is_not_a_new_government(self):
+        cabinet = self.data['governments']['governments']['lv:government:1']
+        a, b = {'name': 'A'}, {'name': 'B'}
+        cabinet['coalitions'] = [
+            {'start_date': '2024-01-01', 'partners': [a, b], 'sources': ['https://example.org']},
+            {'start_date': '2024-01-15', 'partners': [a], 'sources': ['https://example.org']},
+        ]
+        cabinet['flags'] = [{'field': 'start_date'}, {'field': 'coalitions'}]
+        events = [e for e in timeline('lv', self.data)['events'] if e['record_id'] == 'lv:government:1']
+        self.assertEqual([e['type'] for e in events], ['government_start', 'coalition_change', 'government_end'])
+        self.assertEqual(events[0]['partners'], [a, b])
+        self.assertEqual(events[1]['partners'], [a])
+        self.assertEqual(events[1]['flags'], [{'field': 'coalitions'}])
+        self.assertNotIn('flags', events[2])
+        for i, day in [(0, '2024-01-02'), (1, '2024-01-01'), (1, '2024-02-01')]:
+            period = cabinet['coalitions'][i]
+            original = period['start_date']
+            period['start_date'] = day
+            with self.assertRaises(ValueError):
+                timeline('lv', self.data)
+            period['start_date'] = original
+
     def test_reject_inconsistent_inputs(self):
         with self.assertRaises(ValueError):
             timeline('ee', self.data)

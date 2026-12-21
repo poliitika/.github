@@ -24,13 +24,28 @@ def timeline(country, snapshots):
             raise ValueError('Mismatched country')
         sources[collection] = {k: data[k] for k in ('retrieved_on', 'sources')}
         for key, row in data[collection].items():
-            for field, kind in fields.items():
-                day = row[field]
+            dates = [(row[field], kind, field, None) for field, kind in fields.items()]
+            if collection == 'governments' and row.get('coalitions'):
+                periods = row['coalitions']
+                starts = [period['start_date'] for period in periods]
+                if (starts[0] != row['start_date'] or starts != sorted(set(starts))
+                        or (row['end_date'] and starts[-1] >= row['end_date'])):
+                    raise ValueError(f'Inconsistent coalition dates for {key}')
+                dates = [(row['end_date'], 'government_end', 'end_date', None)]
+                for i, period in enumerate(periods):
+                    kind = 'coalition_change' if i else 'government_start'
+                    dates.append((period['start_date'], kind, 'coalitions', period))
+            for day, kind, field, period in dates:
                 if day is None:
                     continue
                 event = {'date': day, 'type': kind, 'record_id': key, 'collection': collection,
                          'scheduled': day > data['retrieved_on']}
                 flags = [f for f in row.get('flags', []) if f.get('field', field) == field]
+                if period:
+                    event['partners'] = period['partners']
+                    event['sources'] = period['sources']
+                    if kind == 'government_start':
+                        flags.extend(f for f in row.get('flags', []) if f.get('field') == 'start_date')
                 if collection == 'elections':
                     term_id = row['term_id']
                     term = snapshots['terms']['terms'].get(term_id)
