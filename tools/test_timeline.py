@@ -1,0 +1,49 @@
+import unittest
+from pathlib import Path
+
+from timeline import build, timeline
+
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+class TimelineTest(unittest.TestCase):
+    def setUp(self):
+        meta = {'country_code': 'lv', 'retrieved_on': '2025-01-01', 'sources': ['https://example.org']}
+        self.election = {'election_date': '2024-01-01', 'term_id': 'lv:parliament:1'}
+        self.term = {'election_date': '2024-01-01', 'start_date': '2024-01-10', 'end_date': '2025-02-01'}
+        self.data = {
+            'terms': dict(meta, terms={'lv:parliament:1': self.term}),
+            'elections': dict(meta, elections={'lv:election:parliament:2024': self.election}),
+            'governments': dict(meta, governments={
+                'lv:government:1': {'start_date': '2024-01-01', 'end_date': '2024-02-01'},
+                'lv:government:2': {'start_date': '2024-02-01', 'end_date': None}}),
+        }
+
+    def test_calendar_and_handover(self):
+        self.term['flags'] = [{'field': 'start_date'}]
+        self.election['flags'] = [{'field': 'districts'}]
+        events = timeline('lv', self.data)['events']
+        self.assertEqual(len(events), 6)
+        self.assertEqual([e['type'] for e in events if e['date'] == '2024-02-01'],
+                         ['government_end', 'government_start'])
+        self.assertEqual([e['type'] for e in events if 'flags' in e], ['parliament_calendar_start'])
+        self.assertEqual([e['type'] for e in events if e['scheduled']], ['parliament_calendar_end'])
+
+    def test_reject_inconsistent_inputs(self):
+        with self.assertRaises(ValueError):
+            timeline('ee', self.data)
+        with self.assertRaises(ValueError):
+            build(ROOT, '../ee')
+        for field, value in [('term_id', 'lv:parliament:2'), ('election_date', '2024-01-02')]:
+            self.data['elections']['elections']['lv:election:parliament:2024'] = {**self.election, field: value}
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                timeline('lv', self.data)
+
+    @unittest.skipUnless(all((ROOT / repo / 'data/ee.json').is_file()
+                             for repo in ('elections', 'governments', 'parliaments')), 'Missing sibling snapshots')
+    def test_estonian_snapshots(self):
+        events = build(ROOT, 'ee')['events']
+        self.assertEqual([e['date'] for e in events], sorted(e['date'] for e in events))
+        election = [e for e in events if e['date'] == '2023-03-05' and e['type'] == 'parliamentary_election']
+        self.assertEqual([e['term_id'] for e in election], ['ee:parliament:15'])

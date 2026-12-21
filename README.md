@@ -11,6 +11,22 @@ python3 -B -m unittest discover -s .github/tools
 
 The validator uses each repository's `<collection>.schema.json` and checks every `data/<country_code>.json`. It also rejects duplicate keys, mismatched country prefixes and reversed date ranges. Person UUIDs are global: the country prefix check applies to their candidacy references instead. Source accuracy and the actual assignment of ISO codes still require review.
 
+## Institutional timeline
+
+With matching local `elections`, `parliaments` and `governments` checkouts alongside this repository, run from their parent directory:
+
+```sh
+python3 -B .github/tools/timeline.py ee
+```
+
+The command validates the three country snapshots and writes JSON to standard output. It does not update any repository. `inputs` contains each collection's `retrieved_on` and `sources`. `events` is ordered by date, type and record ID. Use `collection` and `record_id` to find the original record. Relevant `flags` follow the event.
+
+- `parliamentary_election` includes `term_id`. A matching term must exist and its polling date, if given, must agree. Polling day is not emitted twice.
+- `parliament_calendar_start` and `parliament_calendar_end` are session calendar boundaries, not legal mandate dates.
+- `government_start` and `government_end` preserve both sides of a handover on the same date. Unknown end dates generate no event.
+
+`scheduled: true` means the date was after its source snapshot, even if the date has since passed. A past date alone does not confirm that an event occurred. Fix errors in the source dataset and regenerate the timeline instead of editing a second calendar.
+
 ## Corrections
 
 Optional `flags` describe open questions, not confirmed errors. [Report an issue, add a flag or submit a correction](docs/CONTRIBUTING.md).
