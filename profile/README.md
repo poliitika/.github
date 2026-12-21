@@ -33,7 +33,7 @@ Found a discrepancy? Check the record's optional `flags` for unresolved question
 
 ## People and privacy
 
-[Candidacies](https://github.com/poliitika/candidacies/blob/main/data/ee.json) contains 9,434 named Riigikogu results from 1992–2023. [People](https://github.com/poliitika/people/blob/main/data/ee.json) indexes 968 candidates from 2023. Earlier results have no person links. See the [Estonian Riigikogu coverage report](https://github.com/poliitika/people/blob/main/docs/COVERAGE.md) for counts and unresolved discrepancies.
+[Candidacies](https://github.com/poliitika/candidacies/blob/main/data/ee.json) contains 9,434 named Riigikogu results from 1992–2023. [People](https://github.com/poliitika/people/blob/main/data/ee.json) links 1,244 results to 1,029 candidates, including all 968 candidates from 2023. Earlier coverage is partial. See the [Estonian Riigikogu coverage report](https://github.com/poliitika/people/blob/main/docs/COVERAGE.md) for counts and unresolved discrepancies.
 
 The following limits apply to all datasets, including offices, membership and events:
 
