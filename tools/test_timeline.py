@@ -42,6 +42,26 @@ class TimelineTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'additional seat'):
                 timeline('lv', self.data)
 
+    def test_referendum_is_one_event_per_day(self):
+        baseline = timeline('lv', self.data)
+        self.assertNotIn('referendums', baseline['inputs'])
+        key = 'lv:referendum:2024-06-08'
+        row = {'referendum_date': '2024-06-08', 'questions': {'main': {}, 'additional': {}},
+               'sources': ['https://example.org'], 'flags': [{'field': 'questions'}]}
+        self.data['referendums'] = {'country_code': 'lv', 'retrieved_on': '2025-01-01',
+                                    'sources': row['sources'], 'referendums': {key: row}}
+        result = timeline('lv', self.data)
+        self.assertEqual([e for e in result['events'] if e['type'] != 'referendum'], baseline['events'])
+        event, = [e for e in result['events'] if e['type'] == 'referendum']
+        self.assertEqual((event['record_id'], event['date']), (key, row['referendum_date']))
+        self.assertEqual(event['question_ids'], ['additional', 'main'])
+        self.assertEqual(event['sources'], row['sources'])
+        self.assertEqual(event['flags'], row['flags'])
+        for field, value in [('referendum_date', '2024-06-09'), ('sources', ['https://other.org'])]:
+            self.data['referendums']['referendums'][key] = {**row, field: value}
+            with self.assertRaisesRegex(ValueError, 'referendum'):
+                timeline('lv', self.data)
+
     def test_calendar_and_handover(self):
         self.term['flags'] = [{'field': 'start_date'}]
         self.election['flags'] = [{'field': 'districts'}]

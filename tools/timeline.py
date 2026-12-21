@@ -21,6 +21,8 @@ def timeline(country, snapshots):
     collections = dict(DATES)
     if 'parties' in snapshots:
         collections['parties'] = {'registered_on': 'party_registration', 'deregistered_on': 'party_deregistration'}
+    if 'referendums' in snapshots:
+        collections['referendums'] = {'referendum_date': 'referendum'}
     for collection, fields in collections.items():
         data = snapshots[collection]
         if data['country_code'] != country:
@@ -57,7 +59,13 @@ def timeline(country, snapshots):
                 event = {'date': day, 'type': kind, 'record_id': key, 'collection': collection,
                          'scheduled': day > data['retrieved_on']}
                 flags = [f for f in row.get('flags', []) if f.get('field', field) == field]
-                if kind == 'party_merger':
+                if kind == 'referendum':
+                    if key != f'{country}:referendum:{day}' or not set(row['sources']).issubset(data['sources']):
+                        raise ValueError(f'Inconsistent referendum for {key}')
+                    event['question_ids'] = sorted(row['questions'])
+                    event['sources'] = row['sources']
+                    flags.extend(f for f in row.get('flags', []) if f.get('field') in ('questions', 'sources'))
+                elif kind == 'party_merger':
                     merger = row['merged_into']
                     event['successor_id'] = merger['party_id']
                     event['kind'] = merger['kind']
@@ -94,12 +102,14 @@ def build(root, country):
     if not re.fullmatch('[a-z]{2}', country):
         raise ValueError('Expected a two-letter lowercase country code')
     snapshots = {}
-    for name in ('elections', 'parliaments', 'governments', 'parties'):
+    optional = ('parties', 'referendums')
+    for name in ('elections', 'parliaments', 'governments', *optional):
         repo = root / name
-        if name == 'parties' and not (repo / 'data' / f'{country}.json').is_file():
+        path = repo / 'data' / f'{country}.json'
+        if name in optional and not path.is_file():
             continue
         collection, validator = validator_for(repo)
-        snapshots[collection] = load_snapshot(repo / 'data' / f'{country}.json', collection, validator)
+        snapshots[collection] = load_snapshot(path, collection, validator)
     return timeline(country, snapshots)
 
 
