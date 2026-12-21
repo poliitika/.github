@@ -30,7 +30,9 @@ def timeline(country, snapshots):
         sources[collection] = {k: data[k] for k in ('retrieved_on', 'sources')}
         for key, row in data[collection].items():
             dates = [(row.get(field), kind, field, None) for field, kind in fields.items()]
-            if collection == 'elections' and key.startswith(country + ':election:european-parliament:'):
+            if collection == 'elections' and key.startswith(country + ':election:municipal:'):
+                dates = [(row['election_date'], 'municipal_election', 'election_date', None)]
+            elif collection == 'elections' and key.startswith(country + ':election:european-parliament:'):
                 dates = [(row['election_date'], 'european_parliament_election', 'election_date', None)]
                 if 'additional_seat' in row:
                     seat = row['additional_seat']

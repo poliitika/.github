@@ -28,6 +28,13 @@ class TimelineTest(unittest.TestCase):
         self.assertEqual(events[1]['record_id'], key)
         self.assertNotIn('term_id', events[1])
 
+    def test_municipal_poll_does_not_start_a_parliamentary_term(self):
+        key = 'lv:election:municipal:2024'
+        self.data['elections']['elections'][key] = {'election_date': '2024-06-08', 'municipalities': 42}
+        event, = [e for e in timeline('lv', self.data)['events'] if e['record_id'] == key]
+        self.assertEqual((event['date'], event['type']), ('2024-06-08', 'municipal_election'))
+        self.assertNotIn('term_id', event)
+
     def test_later_seat_is_not_another_election(self):
         key = 'lv:election:european-parliament:2024'
         seat = {'party_id': 'lv:reg:A', 'sources': ['https://example.org'], 'effective_on': '2024-12-01'}
