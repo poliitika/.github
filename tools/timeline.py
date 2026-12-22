@@ -36,6 +36,8 @@ def timeline(country, snapshots):
             dates = [(row.get(field), kind, field, None) for field, kind in fields.items()]
             if collection == 'elections' and key.startswith(country + ':election:municipal:'):
                 dates = [(row['election_date'], 'municipal_election', 'election_date', None)]
+            elif collection == 'elections' and key.startswith(country + ':election:assembly:'):
+                dates = [(row['election_date'], 'assembly_election', 'election_date', None)]
             elif collection == 'elections' and key.startswith(country + ':election:european-parliament:'):
                 dates = [(row['election_date'], 'european_parliament_election', 'election_date', None)]
                 if 'additional_seat' in row:
@@ -124,6 +126,14 @@ def timeline(country, snapshots):
                     event['term_id'] = term_id
                     flags.extend(f for f in row.get('flags', []) if f.get('field') == 'term_id')
                     flags.extend(f for f in term.get('flags', []) if f.get('field') == 'election_date')
+                elif kind == 'assembly_election':
+                    assembly_id = row['assembly_id']
+                    assembly = snapshots['terms'].get('assemblies', {}).get(assembly_id)
+                    if (not assembly_id.startswith(country + ':assembly:') or assembly is None
+                            or event.get('election_end_date', day) >= assembly['start_date']):
+                        raise ValueError(f'Inconsistent assembly for {key}')
+                    event['assembly_id'] = assembly_id
+                    flags.extend(f for f in row.get('flags', []) if f.get('field') == 'assembly_id')
                 if flags:
                     event['flags'] = flags
                 events.append(event)

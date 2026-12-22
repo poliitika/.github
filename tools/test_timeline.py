@@ -1,3 +1,4 @@
+import json
 import unittest
 from pathlib import Path
 
@@ -135,6 +136,35 @@ class TimelineTest(unittest.TestCase):
             self.assertEqual(event['sources'], [row['source']])
         self.assertEqual(result['inputs']['assemblies'], result['inputs']['terms'])
 
+    def test_assembly_election_links_to_an_assembly(self):
+        key = 'lv:election:assembly:2024'
+        assembly_id = 'lv:assembly:example'
+        opening = '2024-05-01'
+        assembly = {'name': 'Example', 'start_date': opening, 'end_date': '2024-08-08',
+                    'date_basis': 'sitting_dates', 'source': 'https://example.org'}
+        self.data['terms']['assemblies'] = {assembly_id: assembly}
+        baseline = timeline('lv', self.data)
+        row = {'election_date': '2024-04-04', 'election_end_date': '2024-04-06', 'assembly_id': assembly_id,
+               'flags': [{'field': 'assembly_id'}]}
+        elections = self.data['elections']['elections']
+        elections[key] = row
+        result = timeline('lv', self.data)
+        event, = [e for e in result['events'] if e['record_id'] == key]
+        self.assertEqual(event, {'type': 'assembly_election', 'collection': 'elections', 'record_id': key,
+                                 'date': '2024-04-04', 'election_end_date': '2024-04-06', 'assembly_id': assembly_id,
+                                 'scheduled': False, 'flags': row['flags']})
+        self.assertEqual([e for e in result['events'] if e['record_id'] != key], baseline['events'])
+
+        self.data['terms']['assemblies']['ee:assembly:example'] = assembly
+        for change in ({'assembly_id': 'lv:assembly:missing'}, {'assembly_id': 'ee:assembly:example'},
+                       {'election_end_date': opening}, {'election_end_date': '2024-05-02'}):
+            elections[key] = {**row, **change}
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, 'Inconsistent assembly'):
+                timeline('lv', self.data)
+        elections[key] = {'election_date': opening, 'assembly_id': assembly_id}
+        with self.assertRaisesRegex(ValueError, 'Inconsistent assembly'):
+            timeline('lv', self.data)
+
     def test_multiple_polling_days(self):
         self.election['election_end_date'] = '2024-01-03'
         event, = [e for e in timeline('lv', self.data)['events'] if e['type'] == 'parliamentary_election']
@@ -223,3 +253,18 @@ class TimelineTest(unittest.TestCase):
         self.assertEqual([e['term_id'] for e in historical], [f'ee:parliament:{n}' for n in range(1, 6)])
         self.assertEqual([e['election_end_date'] for e in historical],
                          ['1920-11-29', '1923-05-07', '1926-05-17', '1929-05-13', '1932-05-23'])
+
+    @unittest.skipUnless(all((ROOT / repo / 'data/ee.json').is_file()
+                             for repo in ('elections', 'parliaments')), 'Missing sibling snapshots')
+    def test_estonian_assembly_election(self):
+        key = 'ee:election:assembly:1919'
+        snapshot = json.loads((ROOT / 'elections/data/ee.json').read_text(encoding='utf-8'))
+        if key not in snapshot['elections']:
+            self.skipTest('The elections snapshot predates the 1919 aggregate')
+        events = build(ROOT, 'ee')['events']
+        poll, = [e for e in events if e['record_id'] == key]
+        self.assertEqual(poll, {'date': '1919-04-05', 'election_end_date': '1919-04-07',
+                                'type': 'assembly_election', 'collection': 'elections', 'record_id': key,
+                                'assembly_id': 'ee:assembly:asutav-kogu', 'scheduled': False})
+        opening, = [e for e in events if e['type'] == 'assembly_start' and e['record_id'] == poll['assembly_id']]
+        self.assertEqual(opening['date'], '1919-04-23')
