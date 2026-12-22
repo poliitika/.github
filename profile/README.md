@@ -8,7 +8,7 @@ Each country link opens a JSON file on `main`. The number is the record count, n
 
 | Dataset | One record represents | Country files |
 | --- | --- | --- |
-| [Elections](https://github.com/poliitika/elections) | A parliamentary election, or in Estonia also a European Parliament or municipal election | [EE: 29](https://github.com/poliitika/elections/blob/main/data/ee.json) · [FI: 12](https://github.com/poliitika/elections/blob/main/data/fi.json) · [LV: 10](https://github.com/poliitika/elections/blob/main/data/lv.json) · [LT: 4](https://github.com/poliitika/elections/blob/main/data/lt.json) |
+| [Elections](https://github.com/poliitika/elections) | A parliamentary election, or in Estonia also an assembly, European Parliament or municipal election | [EE: 30](https://github.com/poliitika/elections/blob/main/data/ee.json) · [FI: 12](https://github.com/poliitika/elections/blob/main/data/fi.json) · [LV: 10](https://github.com/poliitika/elections/blob/main/data/lv.json) · [LT: 4](https://github.com/poliitika/elections/blob/main/data/lt.json) |
 | [Parliaments](https://github.com/poliitika/parliaments) | A parliamentary term, with dates and the basis for its boundaries | [EE: 15](https://github.com/poliitika/parliaments/blob/main/data/ee.json) · [FI: 12](https://github.com/poliitika/parliaments/blob/main/data/fi.json) · [LV: 10](https://github.com/poliitika/parliaments/blob/main/data/lv.json) · [LT: 4](https://github.com/poliitika/parliaments/blob/main/data/lt.json) |
 | [Governments](https://github.com/poliitika/governments) | A cabinet, including changes in governing partners when documented | [EE: 46](https://github.com/poliitika/governments/blob/main/data/ee.json) |
 | [Political parties](https://github.com/poliitika/parties) | A registered or deregistered legal entity, with documented name changes and mergers | [EE: 34](https://github.com/poliitika/parties/blob/main/data/ee.json) |
@@ -19,6 +19,7 @@ Each country link opens a JSON file on `main`. The number is the record count, n
 ## Connecting the datasets
 
 - **From an election to a parliament:** look up the election’s `term_id` in `terms`. Polling day, the first sitting and the legal start of a term can differ. The [timeline tool](https://github.com/poliitika/.github#institutional-timeline) puts elections, terms, cabinets, party changes and referendums in date order.
+- For an assembly election, look up its `assembly_id` in the parliamentary snapshot’s `assemblies` map.
 - Estonia's parliamentary snapshot also records Maapäev, Asutav Kogu and Rahvuskogu in `assemblies`. [Assembly dates and sources](https://github.com/poliitika/parliaments#other-representative-assemblies)
 - **From a cabinet to a party:** follow a coalition partner’s `party_id` to the party register. Earlier records may have historical labels only. A change of name does not create a new party ID.
 - **From a result to a person:** follow `person_id` when present. An unlinked result is not proof of a different person. See the [Riigikogu coverage report](https://github.com/poliitika/people/blob/main/docs/COVERAGE.md) for links by election year and gaps in the archive.
