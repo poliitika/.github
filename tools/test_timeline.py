@@ -111,6 +111,14 @@ class TimelineTest(unittest.TestCase):
         self.assertEqual(len(events), 2)
         self.assertEqual(events[1]['date_basis'], 'result_confirmation')
 
+    def test_multiple_polling_days(self):
+        self.election['election_end_date'] = '2024-01-03'
+        event, = [e for e in timeline('lv', self.data)['events'] if e['type'] == 'parliamentary_election']
+        self.assertEqual((event['date'], event['election_end_date']), ('2024-01-01', '2024-01-03'))
+        self.election['election_end_date'] = '2024-01-01'
+        with self.assertRaisesRegex(ValueError, 'polling period'):
+            timeline('lv', self.data)
+
     def test_calendar_and_handover(self):
         self.term['flags'] = [{'field': 'start_date'}]
         self.election['flags'] = [{'field': 'districts'}]
@@ -187,3 +195,7 @@ class TimelineTest(unittest.TestCase):
         self.assertEqual([e['date'] for e in events], sorted(e['date'] for e in events))
         election = [e for e in events if e['date'] == '2023-03-05' and e['type'] == 'parliamentary_election']
         self.assertEqual([e['term_id'] for e in election], ['ee:parliament:15'])
+        historical = [e for e in events if e['type'] == 'parliamentary_election' and e['date'] < '1940-01-01']
+        self.assertEqual([e['term_id'] for e in historical], [f'ee:parliament:{n}' for n in range(1, 6)])
+        self.assertEqual([e['election_end_date'] for e in historical],
+                         ['1920-11-29', '1923-05-07', '1926-05-17', '1929-05-13', '1932-05-23'])

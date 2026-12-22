@@ -45,7 +45,7 @@ def timeline(country, snapshots):
             elif collection == 'elections' and 'mixed_member' in row:
                 tiers = row['mixed_member']
                 rerun = tiers.get('rerun', {})
-                previous = row['election_date']
+                previous = row.get('election_end_date', row['election_date'])
                 for kind, day in [('runoff', tiers.get('runoff', {}).get('election_date')),
                                   ('rerun', rerun.get('election_date')),
                                   ('rerun_runoff', rerun.get('runoff_date'))]:
@@ -75,6 +75,12 @@ def timeline(country, snapshots):
                 event = {'date': day, 'type': kind, 'record_id': key, 'collection': collection,
                          'scheduled': day > data['retrieved_on']}
                 flags = [f for f in row.get('flags', []) if f.get('field', field) == field]
+                if field == 'election_date' and 'election_end_date' in row:
+                    last_day = row['election_end_date']
+                    if last_day <= day:
+                        raise ValueError(f'Inconsistent polling period for {key}')
+                    event['election_end_date'] = last_day
+                    flags.extend(f for f in row.get('flags', []) if f.get('field') == 'election_end_date')
                 if collection == 'terms' and 'date_basis' in row:
                     event['date_basis'] = row['date_basis']
                     if row['date_basis'] != 'session_calendar':
