@@ -75,12 +75,14 @@ def timeline(country, snapshots):
                 event = {'date': day, 'type': kind, 'record_id': key, 'collection': collection,
                          'scheduled': day > data['retrieved_on']}
                 flags = [f for f in row.get('flags', []) if f.get('field', field) == field]
-                if field == 'election_date' and 'election_end_date' in row:
-                    last_day = row['election_end_date']
+                last_field = {'election_date': 'election_end_date',
+                              'referendum_date': 'referendum_end_date'}.get(field)
+                if last_field in row:
+                    last_day = row[last_field]
                     if last_day <= day:
                         raise ValueError(f'Inconsistent polling period for {key}')
-                    event['election_end_date'] = last_day
-                    flags.extend(f for f in row.get('flags', []) if f.get('field') == 'election_end_date')
+                    event[last_field] = last_day
+                    flags.extend(f for f in row.get('flags', []) if f.get('field') == last_field)
                 if collection == 'terms' and 'date_basis' in row:
                     event['date_basis'] = row['date_basis']
                     if row['date_basis'] != 'session_calendar':

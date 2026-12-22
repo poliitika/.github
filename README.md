@@ -41,7 +41,7 @@ The command validates both country snapshots and includes `governments`, `partie
 - `european_parliament_election` records the country's polling day in a European Parliament election. It does not start a national parliamentary term. A separately effective `additional_seat` carries the original election ID, `party_id` and supporting `sources`.
 - `municipal_election` records the regular polling day once for all participating councils. It does not imply a common date for the first council meetings.
 - An election with multiple regular polling days uses the first day as `date` and includes the last day as `election_end_date` when the source record provides it.
-- `referendum` represents one polling day. Look up each `question_ids` entry in the record's `questions` map. The IDs are sorted, not ranked. Never sum participants across questions.
+- `referendum` uses the first regular polling day as `date` and includes `referendum_end_date` for a multi-day poll. Look up each sorted `question_ids` entry in the record's `questions` map. Never sum participants across questions.
 - `parliament_calendar_start` and `parliament_calendar_end` use the session calendar. `parliament_term_start` and `parliament_term_end` carry the documented `date_basis`, such as first sitting, result confirmation or the legislative period reported by the Riigikogu.
 - `government_start` and `government_end` preserve both sides of a handover on the same date. Unknown end dates generate no event.
 - When the cabinet includes coalition history, `government_start` carries the initial `partners` and their `sources`. A subsequent `coalition_change` gives the new full set under the same cabinet ID. Missing history does not mean a nonpartisan government.

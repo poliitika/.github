@@ -74,7 +74,7 @@ class TimelineTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'additional seat'):
                 timeline('lv', self.data)
 
-    def test_referendum_is_one_event_per_day(self):
+    def test_referendum_is_one_event_per_poll(self):
         baseline = timeline('lv', self.data)
         self.assertNotIn('referendums', baseline['inputs'])
         key = 'lv:referendum:2024-06-08'
@@ -89,6 +89,14 @@ class TimelineTest(unittest.TestCase):
         self.assertEqual(event['question_ids'], ['additional', 'main'])
         self.assertEqual(event['sources'], row['sources'])
         self.assertEqual(event['flags'], row['flags'])
+        row['referendum_end_date'] = '2024-06-10'
+        row['flags'].append({'field': 'referendum_end_date'})
+        event, = [e for e in timeline('lv', self.data)['events'] if e['type'] == 'referendum']
+        self.assertEqual((event['date'], event['referendum_end_date']), ('2024-06-08', '2024-06-10'))
+        self.assertCountEqual(event['flags'], row['flags'])
+        self.data['referendums']['referendums'][key] = {**row, 'referendum_end_date': '2024-06-08'}
+        with self.assertRaisesRegex(ValueError, 'polling period'):
+            timeline('lv', self.data)
         for field, value in [('referendum_date', '2024-06-09'), ('sources', ['https://other.org'])]:
             self.data['referendums']['referendums'][key] = {**row, field: value}
             with self.assertRaisesRegex(ValueError, 'referendum'):
