@@ -1,29 +1,34 @@
 # Political datasets
 
-Country-specific data in a common JSON format. Start with a dataset and a two-letter country code. No API key, account or language-specific library is required to read the files.
+Compare election results and parliamentary terms in Estonia (EE), Finland (FI), Latvia (LV) and Lithuania (LT). For Estonia, you can also trace parties and coalitions, explore referendum results or look up a candidate’s votes.
 
-| Dataset | Estonia (`ee`) | Record ID example |
+## Browse the data
+
+Each country link opens a JSON file on `main`. The number is the record count, not a measure of completeness. Follow the dataset name for its schema, sources and coverage limits.
+
+| Dataset | One record represents | Country files |
 | --- | --- | --- |
-| [Political parties](https://github.com/poliitika/parties) | [Registered and deregistered parties](https://github.com/poliitika/parties/blob/main/data/ee.json) | `ee:reg:80043147` |
-| [Parliaments](https://github.com/poliitika/parliaments) | [Terms of the Riigikogu](https://github.com/poliitika/parliaments/blob/main/data/ee.json) | `ee:parliament:15` |
-| [Governments](https://github.com/poliitika/governments) | [National cabinets](https://github.com/poliitika/governments/blob/main/data/ee.json) | `ee:government:54` |
-| [Elections](https://github.com/poliitika/elections) | [Riigikogu, European Parliament and municipal council elections](https://github.com/poliitika/elections/blob/main/data/ee.json) | `ee:election:municipal:2025` |
+| [Elections](https://github.com/poliitika/elections) | A parliamentary election, or in Estonia also a European Parliament or municipal election | [EE: 24](https://github.com/poliitika/elections/blob/main/data/ee.json) · [FI: 12](https://github.com/poliitika/elections/blob/main/data/fi.json) · [LV: 10](https://github.com/poliitika/elections/blob/main/data/lv.json) · [LT: 4](https://github.com/poliitika/elections/blob/main/data/lt.json) |
+| [Parliaments](https://github.com/poliitika/parliaments) | A parliamentary term, with dates and the basis for its boundaries | [EE: 9](https://github.com/poliitika/parliaments/blob/main/data/ee.json) · [FI: 12](https://github.com/poliitika/parliaments/blob/main/data/fi.json) · [LV: 10](https://github.com/poliitika/parliaments/blob/main/data/lv.json) · [LT: 4](https://github.com/poliitika/parliaments/blob/main/data/lt.json) |
+| [Governments](https://github.com/poliitika/governments) | A cabinet, including changes in governing partners | [EE: 20](https://github.com/poliitika/governments/blob/main/data/ee.json) |
+| [Political parties](https://github.com/poliitika/parties) | A registered or deregistered legal entity, with documented name changes and mergers | [EE: 34](https://github.com/poliitika/parties/blob/main/data/ee.json) |
+| [Referendums](https://github.com/poliitika/referendums) | A polling day, with separate results for each ballot question | [EE: 3](https://github.com/poliitika/referendums/blob/main/data/ee.json) |
+| [Candidacies](https://github.com/poliitika/candidacies) | One candidate’s result in one Riigikogu election, whether elected or not | [EE: 9,434](https://github.com/poliitika/candidacies/blob/main/data/ee.json) |
+| [People](https://github.com/poliitika/people) | A candidate with one or more verified links to election results | [EE: 1,063](https://github.com/poliitika/people/blob/main/data/ee.json) |
 
-## Other parliamentary elections and terms
+## Connecting the datasets
 
-- Finland (`fi`): [Eduskunta elections](https://github.com/poliitika/elections/blob/main/data/fi.json) · [terms](https://github.com/poliitika/parliaments/blob/main/data/fi.json)
-- Latvia (`lv`): [Saeima elections](https://github.com/poliitika/elections/blob/main/data/lv.json) · [terms](https://github.com/poliitika/parliaments/blob/main/data/lv.json)
-- Lithuania (`lt`): [Seimas elections](https://github.com/poliitika/elections/blob/main/data/lt.json) · [terms](https://github.com/poliitika/parliaments/blob/main/data/lt.json)
-
-These files contain aggregate results and institutional dates, not individual candidates. Use `term_id` to join a parliamentary election to its term. See the [timeline tool](https://github.com/poliitika/.github#institutional-timeline) for polling days, runoffs and term boundaries.
+- **From an election to a parliament:** look up the election’s `term_id` in `terms`. Polling day, the first sitting and the legal start of a term can differ. The [timeline tool](https://github.com/poliitika/.github#institutional-timeline) puts elections, terms, cabinets, party changes and referendums in date order.
+- **From a cabinet to a party:** follow a coalition partner’s `party_id` to the party register. Earlier records may have historical labels only. A change of name does not create a new party ID.
+- **From a result to a person:** follow `person_id` when present. An unlinked result is not proof of a different person. See the [Riigikogu coverage report](https://github.com/poliitika/people/blob/main/docs/COVERAGE.md) for links by election year and gaps in the archive.
 
 ## Using data in production
 
-Choose a [versioned release](https://github.com/poliitika/.github/blob/main/docs/RELEASES.md) per dataset. For datasets without a first release, pin a reviewed commit instead of tracking `main`. Download only the countries you need at build time, verify their SHA-256 checksums and read the files locally. Each dataset's `docs/USAGE.md` has PHP, Node.js and Python examples.
+Choose a [versioned release](https://github.com/poliitika/.github/blob/main/docs/RELEASES.md) per dataset. If there is no release, pin a reviewed commit instead of tracking `main`. Download the country files you need, verify their SHA-256 checksums and read them locally. See the [elections examples](https://github.com/poliitika/elections/blob/main/docs/USAGE.md) for PHP, Node.js and Python. No API key is required.
 
 ## Reading and contributing data
 
-Found a discrepancy? Check the record's optional `flags` for unresolved questions and their last review dates. [Report an issue or propose a correction](https://github.com/poliitika/.github/blob/main/docs/CONTRIBUTING.md).
+For non-personal corrections, check the record's optional `flags` for unresolved questions and their last review dates. [Report an issue or propose a correction](https://github.com/poliitika/.github/blob/main/docs/CONTRIBUTING.md).
 
 - Use `data/<country_code>.json`. The filename, `country_code` and every institutional ID prefix must agree. Use lowercase ISO 3166-1 alpha-2 codes. Pin a commit for reproducible results.
 - JSON fields, enum values, schemas, documentation and tooling are in English. Preserve official names in their original language. Use UTF-8 and ISO 8601 calendar dates.
@@ -33,7 +38,7 @@ Found a discrepancy? Check the record's optional `flags` for unresolved question
 
 ## People and privacy
 
-[Candidacies](https://github.com/poliitika/candidacies/blob/main/data/ee.json) contains 9,434 named Riigikogu results from 1992–2023. [People](https://github.com/poliitika/people/blob/main/data/ee.json) links 1,391 results to 1,063 candidates, including all 968 candidates from 2023. Earlier coverage is partial. See the [Estonian Riigikogu coverage report](https://github.com/poliitika/people/blob/main/docs/COVERAGE.md) for counts and unresolved discrepancies.
+The Estonian candidacy results and candidate index contain personal data. Coverage of earlier elections is partial. Do not post personal details in public issues or pull requests.
 
 The following limits apply to all datasets, including offices, membership and events:
 

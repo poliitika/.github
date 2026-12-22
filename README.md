@@ -11,6 +11,21 @@ python3 -B -m unittest discover -s .github/tools
 
 The validator uses each repository's `<collection>.schema.json` and checks every `data/<country_code>.json`. It also rejects duplicate keys, mismatched country prefixes and reversed date ranges. For party histories, it checks register dates, evidence URLs against the source list, successor references and cycles. Undated mergers require a field-specific flag. Person UUIDs are global: the country prefix check applies to their candidacy references instead. Source accuracy and the actual assignment of ISO codes still require review.
 
+## Organization profile check
+
+From the parent directory, run `python3 -I .github/tools/check_profile.py` to compare the [profile](profile/README.md) with the latest local commits of the public datasets. Missing checkouts are reported and skipped. For a full audit, check out all public datasets and compare the `PUBLIC` list in the script with `gh repo list poliitika --visibility public`. Review visibility before adding a new dataset. Never list private repositories.
+
+To enable the local pre-commit check in trusted sibling clones, run this from their parent directory. This assumes Git's default hooks directory. If you already have a pre-commit hook, integrate the check instead of replacing it.
+
+```sh
+for repo in .github elections parliaments governments parties referendums candidacies people; do
+  [ -d "$repo/.git/hooks" ] || continue
+  ln -s ../../../.github/tools/check_profile.py "$repo/.git/hooks/pre-commit"
+done
+```
+
+Commit dataset changes first. The hook checks staged country files against the committed profile and suggests corrected links and counts. Review changes in scope, schema, tools, privacy and licensing manually, including the repository's GitHub description. Then update and commit `profile/README.md` here. A mismatch blocks the profile commit, not the dataset commit. The hook runs offline and never edits, stages or publishes files.
+
 ## Institutional timeline
 
 With matching local `elections` and `parliaments` checkouts alongside this repository, run from their parent directory:
