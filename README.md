@@ -35,3 +35,9 @@ The command validates both country snapshots and includes `governments`, `partie
 ## Corrections
 
 Optional `flags` describe open questions, not confirmed errors. [Report an issue, add a flag or submit a correction](docs/CONTRIBUTING.md).
+
+## License
+
+[![License: MITNC-1.0](https://img.shields.io/badge/license-MITNC--1.0-blue)](LICENSE)
+
+The [MIT + NO CLAUDE License](LICENSE) covers original contributions to this repository. It does not restrict reuse of public-domain facts or change the terms of third-party material.

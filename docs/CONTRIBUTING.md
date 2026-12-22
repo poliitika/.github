@@ -36,3 +36,7 @@ A record can have several independent questions. Add an entry to `flags` for eac
 If evidence is inconclusive, revise the comment and check date. If it settles the question, correct the value if necessary and remove only that flag. Omit `flags` when none remain. Keep the evidence in the commit or pull request so the reasoning survives in Git. Do not change stable IDs or refresh `retrieved_on` for a note-only edit.
 
 Run the [dataset checks](../README.md) before submitting. Valid JSON does not establish that the facts are correct.
+
+## Licensing
+
+By contributing, you agree to license your original work under [MITNC-1.0](../LICENSE). For third-party material, verify redistribution rights, cite the source and preserve its license and required notices.

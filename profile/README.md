@@ -41,3 +41,7 @@ The following limits apply to all datasets, including offices, membership and ev
 2. Do not retain any information about non-candidates, including in free text, raw files, logs or Git history. Record an office and its dates without the officeholder if necessary. Do not download party membership lists for filtering.
 3. Never request, read, hash or match national personal identification codes. For an eligible person, assign a random UUIDv4 once and reuse it across countries and datasets. This is a project identifier, not anonymization.
 4. Standing on a party list does not prove party membership. Any membership record requires both an eligible candidate and separate evidence. Candidacy is a scope restriction, not a legal basis. Assess lawful processing, necessity, retention and corrections before adding personal data.
+
+## License
+
+Our original code, documentation, schemas and protected contributions to datasets use the [MIT + NO CLAUDE License (MITNC-1.0)](https://github.com/poliitika/.github/blob/main/LICENSE). This is a source-available license, not standard MIT. Check each repository’s README and LICENSE for scope and attribution. Third-party data retains its original terms.

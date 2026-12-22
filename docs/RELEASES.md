@@ -1,6 +1,6 @@
 # Dataset releases
 
-**Consumers:** choose a GitHub Release, download one country file during the build and ship it with your app. See `docs/USAGE.md` in each dataset for PHP, Node.js and Python examples. No runtime network access is required.
+**Consumers:** choose a GitHub Release and download one country file during the build. When shipping it with your app, include the matching `LICENSE` and `README.md` for scope and attribution, and preserve any required third-party notices. See `docs/USAGE.md` in each dataset for PHP, Node.js and Python examples. No runtime network access is required.
 
 ## Version policy
 
@@ -30,8 +30,8 @@ commit=$(git rev-parse HEAD)
 test -z "$(git status --porcelain)"
 test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$commit"
 assets=$(mktemp -d)
-cp data/*.json *.schema.json "$assets/"
-(cd "$assets" && sha256sum *.json > SHA256SUMS)
+cp data/*.json *.schema.json LICENSE README.md "$assets/"
+(cd "$assets" && sha256sum *.json LICENSE README.md > SHA256SUMS)
 ```
 
 3. With approval, create the release in the same shell. Edit `repo`, `version`, `changed` and the summary for each release. Include migration instructions for breaking changes.
