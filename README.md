@@ -45,7 +45,8 @@ The command validates both country snapshots and includes `governments`, `partie
 - `referendum` uses the first regular polling day as `date` and includes `referendum_end_date` for a multi-day poll. Look up each sorted `question_ids` entry in the record's `questions` map. Never sum participants across questions.
 - `parliament_calendar_start` and `parliament_calendar_end` use the session calendar. `parliament_term_start` and `parliament_term_end` carry the documented `date_basis`, such as first sitting, result confirmation or the legislative period reported by the Riigikogu.
 - `assembly_start` and `assembly_end` come from the parliamentary snapshot's `assemblies` map when present. Each event includes the body's name, the basis for its dates and its source.
-- `government_start` and `government_end` preserve both sides of a handover on the same date. Unknown end dates generate no event.
+- `government_start` and `government_end` use each cabinet's recorded dates. A same-day handover appears as two events. A cabinet can also end without a handover. Unknown end dates generate no event.
+- Domestic and exile cabinets can overlap. Events for a cabinet in exile carry `in_exile: true`, including any `coalition_change`.
 - When the cabinet includes coalition history, `government_start` carries the initial `partners` and their `sources`. A subsequent `coalition_change` gives the new full set under the same cabinet ID. Missing history does not mean a nonpartisan government.
 
 `scheduled: true` means the date was after its source snapshot, even if the date has since passed. A past date alone does not confirm that an event occurred. Fix errors in the source dataset and regenerate the timeline instead of editing a second calendar.

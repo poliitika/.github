@@ -205,6 +205,24 @@ class TimelineTest(unittest.TestCase):
                 timeline('lv', self.data)
             period['start_date'] = original
 
+    def test_exile_cabinet_overlaps_domestic_cabinet(self):
+        baseline = timeline('lv', self.data)['events']
+        key = 'lv:government:3'
+        self.data['governments']['governments'][key] = {
+            'start_date': '2024-01-12', 'end_date': '2024-01-27', 'in_exile': True,
+            'coalitions': [
+                {'start_date': '2024-01-12', 'partners': [{'name': 'A'}], 'sources': ['https://example.org']},
+                {'start_date': '2024-01-15', 'partners': [{'name': 'B'}], 'sources': ['https://example.org']},
+            ],
+        }
+        events = timeline('lv', self.data)['events']
+        self.assertEqual([e for e in events if 'in_exile' not in e], baseline)
+        self.assertEqual([(e['date'], e['type'], e['record_id']) for e in events if e.get('in_exile') is True], [
+            ('2024-01-12', 'government_start', key),
+            ('2024-01-15', 'coalition_change', key),
+            ('2024-01-27', 'government_end', key),
+        ])
+
     def test_party_name_changes_use_only_verified_end_dates(self):
         source = 'https://example.org/card'
         old = {'name': 'A', 'start_date': '2000-01-01', 'end_date': '2002-03-04'}

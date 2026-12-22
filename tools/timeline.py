@@ -78,6 +78,8 @@ def timeline(country, snapshots):
                     continue
                 event = {'date': day, 'type': kind, 'record_id': key, 'collection': collection,
                          'scheduled': day > data['retrieved_on']}
+                if collection == 'governments' and row.get('in_exile') is True:
+                    event['in_exile'] = True
                 flags = [f for f in row.get('flags', []) if f.get('field', field) == field]
                 last_field = {'election_date': 'election_end_date',
                               'referendum_date': 'referendum_end_date'}.get(field)
