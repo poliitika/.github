@@ -19,6 +19,7 @@ Each country link opens a JSON file on `main`. The number is the record count, n
 ## Connecting the datasets
 
 - **From an election to a parliament:** look up the election’s `term_id` in `terms`. Polling day, the first sitting and the legal start of a term can differ. The [timeline tool](https://github.com/poliitika/.github#institutional-timeline) puts elections, terms, cabinets, party changes and referendums in date order.
+- Estonia's parliamentary snapshot also records Maapäev, Asutav Kogu and Rahvuskogu in `assemblies`. [Assembly dates and sources](https://github.com/poliitika/parliaments#other-representative-assemblies)
 - **From a cabinet to a party:** follow a coalition partner’s `party_id` to the party register. Earlier records may have historical labels only. A change of name does not create a new party ID.
 - **From a result to a person:** follow `person_id` when present. An unlinked result is not proof of a different person. See the [Riigikogu coverage report](https://github.com/poliitika/people/blob/main/docs/COVERAGE.md) for links by election year and gaps in the archive.
 

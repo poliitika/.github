@@ -84,3 +84,23 @@ class ValidationTest(unittest.TestCase):
             path.write_text('{"country_code":"ee", "country_code":"lv", "terms":{}}')
             with self.assertRaisesRegex(ValueError, 'Duplicate'):
                 validate(repo)
+
+    def test_assembly_source_and_country(self):
+        with TemporaryDirectory() as directory:
+            repo = Path(directory)
+            (repo / 'terms.schema.json').write_text('{}')
+            (repo / 'data').mkdir()
+            path = repo / 'data' / 'lv.json'
+            row = {'source': 'https://example.org', 'start_date': '2020-01-01', 'end_date': '2020-12-01'}
+            data = {'country_code': 'lv', 'terms': {}, 'sources': [row['source']]}
+            data['assemblies'] = {'lv:assembly:example': row}
+            path.write_text(json.dumps(data))
+            validate(repo)
+            data['assemblies'] = {'ee:assembly:example': row}
+            path.write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError, 'wrong country prefix'):
+                validate(repo)
+            data['assemblies'] = {'lv:assembly:example': {**row, 'source': 'https://other.example'}}
+            path.write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError, 'unlisted source'):
+                validate(repo)

@@ -73,7 +73,14 @@ def load_snapshot(path, collection, validator):
         validator.validate(data)
     if data['country_code'] != path.stem:
         raise ValueError(f'{path}: wrong country_code')
-    for key, record in data[collection].items():
+    records = data[collection]
+    if collection == 'terms':
+        assemblies = data.get('assemblies', {})
+        for key, record in assemblies.items():
+            if record['source'] not in data['sources']:
+                raise ValueError(f'{path}: unlisted source for {key}')
+        records = {**records, **assemblies}
+    for key, record in records.items():
         # Person UUIDs are global; only their candidacy references are country-specific.
         links = record['candidacy_ids'] if collection == 'people' else [key]
         if any(not link.startswith(path.stem + ':') for link in links):

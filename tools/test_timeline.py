@@ -119,6 +119,22 @@ class TimelineTest(unittest.TestCase):
         self.assertEqual(len(events), 2)
         self.assertEqual(events[1]['date_basis'], 'result_confirmation')
 
+    def test_assembly_dates_use_the_parliamentary_snapshot(self):
+        key = 'lv:assembly:example'
+        row = {'name': 'Example', 'start_date': '2020-04-04', 'end_date': '2020-08-08',
+               'date_basis': 'sitting_dates', 'source': 'https://example.org'}
+        self.data['terms']['assemblies'] = {key: row}
+        result = timeline('lv', self.data)
+        first, last = [event for event in result['events'] if event['collection'] == 'assemblies']
+        self.assertEqual((first['type'], first['date']), ('assembly_start', row['start_date']))
+        self.assertEqual((last['type'], last['date']), ('assembly_end', row['end_date']))
+        for event in (first, last):
+            self.assertEqual(event['record_id'], key)
+            self.assertEqual(event['name'], row['name'])
+            self.assertEqual(event['date_basis'], row['date_basis'])
+            self.assertEqual(event['sources'], [row['source']])
+        self.assertEqual(result['inputs']['assemblies'], result['inputs']['terms'])
+
     def test_multiple_polling_days(self):
         self.election['election_end_date'] = '2024-01-03'
         event, = [e for e in timeline('lv', self.data)['events'] if e['type'] == 'parliamentary_election']

@@ -25,8 +25,10 @@ def timeline(country, snapshots):
         collections['parties'] = {'registered_on': 'party_registration', 'deregistered_on': 'party_deregistration'}
     if 'referendums' in snapshots:
         collections['referendums'] = {'referendum_date': 'referendum'}
+    if 'assemblies' in snapshots['terms']:
+        collections['assemblies'] = {'start_date': 'assembly_start', 'end_date': 'assembly_end'}
     for collection, fields in collections.items():
-        data = snapshots[collection]
+        data = snapshots['terms' if collection == 'assemblies' else collection]
         if data['country_code'] != country:
             raise ValueError('Mismatched country')
         sources[collection] = {k: data[k] for k in ('retrieved_on', 'sources')}
@@ -88,6 +90,8 @@ def timeline(country, snapshots):
                     if row['date_basis'] != 'session_calendar':
                         event['type'] = 'parliament_term_start' if field == 'start_date' else 'parliament_term_end'
                     flags.extend(f for f in row.get('flags', []) if f.get('field') == 'date_basis')
+                if collection == 'assemblies':
+                    event.update(name=row['name'], date_basis=row['date_basis'], sources=[row['source']])
                 if kind == 'referendum':
                     if key != f'{country}:referendum:{day}' or not set(row['sources']).issubset(data['sources']):
                         raise ValueError(f'Inconsistent referendum for {key}')
