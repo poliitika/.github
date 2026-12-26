@@ -1,6 +1,6 @@
 # Political datasets
 
-Compare election results and parliamentary terms in Estonia (EE), Finland (FI), Latvia (LV) and Lithuania (LT). For Estonia, you can also trace parties and coalitions, explore referendum results or look up a candidate’s votes.
+Compare election results and parliamentary terms in Estonia (EE), Finland (FI), Latvia (LV) and Lithuania (LT). For Estonia, you can also trace parties and coalitions, explore referendum results, look up votes or check birth and death dates for people in public life.
 
 ## Browse the data
 
@@ -14,7 +14,7 @@ Each country link opens a JSON file on `main`. The number is the record count, n
 | [Political parties](https://github.com/poliitika/parties) | A registered or deregistered legal entity, with documented name changes and mergers | [EE: 34](https://github.com/poliitika/parties/blob/main/data/ee.json) |
 | [Referendums](https://github.com/poliitika/referendums) | A referendum, with separate results for each ballot question | [EE: 8](https://github.com/poliitika/referendums/blob/main/data/ee.json) |
 | [Candidacies](https://github.com/poliitika/candidacies) | One candidate’s result in one Riigikogu election, whether elected or not | [EE: 9,434](https://github.com/poliitika/candidacies/blob/main/data/ee.json) |
-| [People](https://github.com/poliitika/people) | A candidate with one or more verified links to election results | [EE: 1,063](https://github.com/poliitika/people/blob/main/data/ee.json) |
+| [People](https://github.com/poliitika/people) | A person with source evidence and available birth and death dates | [EE: 27,904](https://github.com/poliitika/people/blob/main/data/ee.json) |
 
 ## Connecting the datasets
 
@@ -22,7 +22,7 @@ Each country link opens a JSON file on `main`. The number is the record count, n
 - For an assembly election, look up its `assembly_id` in the parliamentary snapshot’s `assemblies` map.
 - Estonia's parliamentary snapshot also records Maapäev, Asutav Kogu and Rahvuskogu in `assemblies`. [Assembly dates and sources](https://github.com/poliitika/parliaments#other-representative-assemblies)
 - **From a cabinet to a party:** follow a coalition partner’s `party_id` to the party register. Earlier records may have historical labels only. A change of name does not create a new party ID.
-- **From a result to a person:** follow `person_id` when present. An unlinked result is not proof of a different person. See the [Riigikogu coverage report](https://github.com/poliitika/people/blob/main/docs/COVERAGE.md) for links by election year and gaps in the archive.
+- **From a result to a person:** follow `person_id` when present. An unlinked result is not proof of a different person. See the [person index coverage report](https://github.com/poliitika/people/blob/main/docs/COVERAGE.md) for links by election year and gaps in the archive.
 
 ## Using data in production
 
@@ -34,20 +34,20 @@ For non-personal corrections, check the record's optional `flags` for unresolved
 
 - Use `data/<country_code>.json`. The filename, `country_code` and every institutional ID prefix must agree. Use lowercase ISO 3166-1 alpha-2 codes. Pin a commit for reproducible results.
 - JSON fields, enum values, schemas, documentation and tooling are in English. Preserve official names in their original language. Use UTF-8 and ISO 8601 calendar dates.
-- `sources` lists the official sources. `retrieved_on` dates the snapshot, not the last automated check. A future date is not a completed event. Derive events such as cabinet appointments from source records rather than maintaining a second calendar.
+- `sources` lists the evidence used. `retrieved_on` dates the snapshot, not the last automated check. A future date is not a completed event. Derive events such as cabinet appointments from source records rather than maintaining a second calendar.
 - Treat IDs as strings, not numbers or official URIs. Never reassign them. Document which register `reg` denotes and how identifiers are written in each country. A new legal entity gets a new ID, even if it uses an old name.
 - To add a country, supply its own file, verify the sources and reuse terms, document coverage and local identifiers, and validate against the repository's JSON Schema. Keep country-specific import logic separate from the data format.
 
 ## People and privacy
 
-The Estonian candidacy results and candidate index contain personal data. Coverage of earlier elections is partial. Do not post personal details in public issues or pull requests.
+The Estonian results and person index contain personal data. Birth and death coverage varies by source. An absent death date leaves vital status unknown. Do not post personal details in public issues or pull requests.
 
 The following limits apply to all datasets, including offices, membership and events:
 
-1. Only consider people whose candidacy in a public election is documented by an official electoral source. Keep a reference to the election and evidence. An office, party membership or a matching name is insufficient. Omit uncertain matches.
-2. Do not retain any information about non-candidates, including in free text, raw files, logs or Git history. Record an office and its dates without the officeholder if necessary. Do not download party membership lists for filtering.
+1. The Estonian person index accepts sourced public biographies without a linked candidacy. Check the [scope and evidence](https://github.com/poliitika/people/blob/main/docs/COVERAGE.md) before using it. Never link people by name alone.
+2. Outside this index, retain the existing limit to documented public candidacies. Keep the official evidence for each link. Exclude personal details from logs and issues. Do not download party membership lists for filtering.
 3. Never request, read, hash or match national personal identification codes. For an eligible person, assign a random UUIDv4 once and reuse it across countries and datasets. This is a project identifier, not anonymization.
-4. Standing on a party list does not prove party membership. Any membership record requires both an eligible candidate and separate evidence. Candidacy is a scope restriction, not a legal basis. Assess lawful processing, necessity, retention and corrections before adding personal data.
+4. Standing on a party list does not prove party membership. Any membership record requires both an eligible candidate and separate evidence. Public availability alone does not establish a legal basis. Assess lawful processing, necessity, retention and corrections before adding personal data.
 
 ## License
 
