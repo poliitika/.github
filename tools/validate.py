@@ -106,10 +106,15 @@ def validate(repo):
         raise ValueError(f'{repo}: no country snapshots')
     id_by_item = {}
     item_by_id = {}
+    dates_by_id = {}
     for path in files:
         data = load_snapshot(path, collection, validator)
         if collection == 'people':
             for person_id, person in data['people'].items():
+                dates = tuple(person.get(field) for field in (
+                    'birth_date', 'birth_date_qualifier', 'death_date', 'death_date_qualifier'))
+                if dates_by_id.setdefault(person_id, dates) != dates:
+                    raise ValueError(f'{path}: inconsistent life dates for a shared person ID')
                 for field in ('source', 'birth_date_source', 'death_date_source'):
                     url = person.get(field, '')
                     if not re.fullmatch(r'https://www\.wikidata\.org/wiki/Q[1-9][0-9]*', url):

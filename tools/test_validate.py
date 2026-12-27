@@ -41,6 +41,27 @@ class ValidationTest(unittest.TestCase):
                 else:
                     validate(repo)
 
+    def test_shared_life_dates(self):
+        with TemporaryDirectory() as directory:
+            repo = Path(directory)
+            (repo / 'people.schema.json').write_text('{}')
+            (repo / 'data').mkdir()
+            person = {'candidacy_ids': [], 'birth_date': '1850', 'birth_date_qualifier': 'probable',
+                      'death_date': '1930-04', 'birth_date_source': 'https://example.org/a'}
+
+            def write(code, row):
+                (repo / f'data/{code}.json').write_text(json.dumps(
+                    {'country_code': code, 'people': {'shared': row}}))
+
+            write('ee', person)
+            write('lv', dict(person, birth_date_source='https://example.org/b'))
+            validate(repo)
+            for change in ({'birth_date': '1851'}, {'birth_date_qualifier': 'approximate'},
+                           {'death_date': '1930'}, {'death_date_qualifier': 'probable'}):
+                write('lv', {**person, **change})
+                with self.assertRaisesRegex(ValueError, 'inconsistent life dates'):
+                    validate(repo)
+
     def test_former_name_periods(self):
         first = {'name': 'A', 'start_date': '2000-01-01', 'end_date': '2005-01-01'}
         second = {'name': 'B', 'start_date': '2005-01-01', 'end_date': '2010-01-01'}
