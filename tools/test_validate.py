@@ -22,6 +22,25 @@ class ValidationTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'wrong country prefix'):
                 validate(repo)
 
+    def test_wikidata_person_ids_across_countries(self):
+        with TemporaryDirectory() as directory:
+            repo = Path(directory)
+            (repo / 'people.schema.json').write_text('{}')
+            (repo / 'data').mkdir()
+            url = 'https://www.wikidata.org/wiki/Q999999999999'
+            person = {'candidacy_ids': [], 'birth_date_source': url}
+            (repo / 'data/ee.json').write_text(json.dumps({'country_code': 'ee', 'people': {'a': person}}))
+            path = repo / 'data/fi.json'
+            for key, source, error in [('a', url, None), ('b', url, 'multiple person IDs'),
+                                       ('a', url + '1', 'multiple Wikidata items')]:
+                row = {'candidacy_ids': [], 'source': source}
+                path.write_text(json.dumps({'country_code': 'fi', 'people': {key: row}}))
+                if error:
+                    with self.assertRaisesRegex(ValueError, error):
+                        validate(repo)
+                else:
+                    validate(repo)
+
     def test_former_name_periods(self):
         first = {'name': 'A', 'start_date': '2000-01-01', 'end_date': '2005-01-01'}
         second = {'name': 'B', 'start_date': '2005-01-01', 'end_date': '2010-01-01'}

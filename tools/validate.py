@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 from datetime import date
 from pathlib import Path
 
@@ -103,8 +104,20 @@ def validate(repo):
     files = sorted((repo / 'data').glob('*.json'))
     if not files:
         raise ValueError(f'{repo}: no country snapshots')
+    id_by_item = {}
+    item_by_id = {}
     for path in files:
         data = load_snapshot(path, collection, validator)
+        if collection == 'people':
+            for person_id, person in data['people'].items():
+                for field in ('source', 'birth_date_source', 'death_date_source'):
+                    url = person.get(field, '')
+                    if not re.fullmatch(r'https://www\.wikidata\.org/wiki/Q[1-9][0-9]*', url):
+                        continue
+                    if id_by_item.setdefault(url, person_id) != person_id:
+                        raise ValueError(f'{path}: Wikidata item has multiple person IDs')
+                    if item_by_id.setdefault(person_id, url) != url:
+                        raise ValueError(f'{path}: person ID has multiple Wikidata items')
         print(f'{path}: {len(data[collection])} {collection}')
 
 
