@@ -1,6 +1,6 @@
 # Political datasets
 
-The [person index](https://github.com/poliitika/people) connects 578,234 person IDs across 51 European countries. Use the same ID to follow a person across countries, periods and different spellings of their name. Compare election results and parliamentary terms in Estonia (EE), Finland (FI), Latvia (LV) and Lithuania (LT). The Estonian datasets also cover parties, coalitions, referendums and individual results.
+The [person index](https://github.com/poliitika/people) connects 593,692 person IDs across 51 European countries. Use the same ID to follow a person across countries, periods and different spellings of their name. Compare election results and parliamentary terms in Estonia (EE), Finland (FI), Latvia (LV) and Lithuania (LT). The Estonian datasets also cover parties, coalitions, referendums and individual results.
 
 ## Browse the data
 
@@ -21,56 +21,56 @@ Each country link opens a JSON file on `main`. The number is the record count, n
 
 | Country | Person IDs |
 | --- | ---: |
-| Albania | [AL: 1,332](https://github.com/poliitika/people/blob/main/data/al.json) |
+| Albania | [AL: 1,335](https://github.com/poliitika/people/blob/main/data/al.json) |
 | Andorra | [AD: 364](https://github.com/poliitika/people/blob/main/data/ad.json) |
-| Armenia | [AM: 1,604](https://github.com/poliitika/people/blob/main/data/am.json) |
-| Austria | [AT: 14,082](https://github.com/poliitika/people/blob/main/data/at.json) |
-| Azerbaijan | [AZ: 1,352](https://github.com/poliitika/people/blob/main/data/az.json) |
-| Belarus | [BY: 2,476](https://github.com/poliitika/people/blob/main/data/by.json) |
-| Belgium | [BE: 9,807](https://github.com/poliitika/people/blob/main/data/be.json) |
-| Bosnia and Herzegovina | [BA: 531](https://github.com/poliitika/people/blob/main/data/ba.json) |
-| Bulgaria | [BG: 5,149](https://github.com/poliitika/people/blob/main/data/bg.json) |
-| Croatia | [HR: 1,049](https://github.com/poliitika/people/blob/main/data/hr.json) |
+| Armenia | [AM: 1,613](https://github.com/poliitika/people/blob/main/data/am.json) |
+| Austria | [AT: 14,655](https://github.com/poliitika/people/blob/main/data/at.json) |
+| Azerbaijan | [AZ: 1,362](https://github.com/poliitika/people/blob/main/data/az.json) |
+| Belarus | [BY: 2,653](https://github.com/poliitika/people/blob/main/data/by.json) |
+| Belgium | [BE: 10,057](https://github.com/poliitika/people/blob/main/data/be.json) |
+| Bosnia and Herzegovina | [BA: 534](https://github.com/poliitika/people/blob/main/data/ba.json) |
+| Bulgaria | [BG: 5,158](https://github.com/poliitika/people/blob/main/data/bg.json) |
+| Croatia | [HR: 1,069](https://github.com/poliitika/people/blob/main/data/hr.json) |
 | Cyprus | [CY: 1,151](https://github.com/poliitika/people/blob/main/data/cy.json) |
-| Czechia | [CZ: 11,356](https://github.com/poliitika/people/blob/main/data/cz.json) |
-| Denmark | [DK: 6,826](https://github.com/poliitika/people/blob/main/data/dk.json) |
-| Estonia | [EE: 28,870](https://github.com/poliitika/people/blob/main/data/ee.json) |
-| Finland | [FI: 17,908](https://github.com/poliitika/people/blob/main/data/fi.json) |
-| France | [FR: 120,729](https://github.com/poliitika/people/blob/main/data/fr.json) |
-| Georgia | [GE: 1,759](https://github.com/poliitika/people/blob/main/data/ge.json) |
-| Germany | [DE: 54,238](https://github.com/poliitika/people/blob/main/data/de.json) |
-| Greece | [GR: 5,701](https://github.com/poliitika/people/blob/main/data/gr.json) |
-| Hungary | [HU: 11,206](https://github.com/poliitika/people/blob/main/data/hu.json) |
-| Iceland | [IS: 696](https://github.com/poliitika/people/blob/main/data/is.json) |
-| Ireland | [IE: 3,464](https://github.com/poliitika/people/blob/main/data/ie.json) |
-| Italy | [IT: 24,227](https://github.com/poliitika/people/blob/main/data/it.json) |
-| Kazakhstan | [KZ: 1,173](https://github.com/poliitika/people/blob/main/data/kz.json) |
+| Czechia | [CZ: 11,979](https://github.com/poliitika/people/blob/main/data/cz.json) |
+| Denmark | [DK: 6,870](https://github.com/poliitika/people/blob/main/data/dk.json) |
+| Estonia | [EE: 28,873](https://github.com/poliitika/people/blob/main/data/ee.json) |
+| Finland | [FI: 18,596](https://github.com/poliitika/people/blob/main/data/fi.json) |
+| France | [FR: 121,789](https://github.com/poliitika/people/blob/main/data/fr.json) |
+| Georgia | [GE: 1,764](https://github.com/poliitika/people/blob/main/data/ge.json) |
+| Germany | [DE: 60,386](https://github.com/poliitika/people/blob/main/data/de.json) |
+| Greece | [GR: 5,745](https://github.com/poliitika/people/blob/main/data/gr.json) |
+| Hungary | [HU: 11,272](https://github.com/poliitika/people/blob/main/data/hu.json) |
+| Iceland | [IS: 714](https://github.com/poliitika/people/blob/main/data/is.json) |
+| Ireland | [IE: 3,516](https://github.com/poliitika/people/blob/main/data/ie.json) |
+| Italy | [IT: 24,963](https://github.com/poliitika/people/blob/main/data/it.json) |
+| Kazakhstan | [KZ: 1,174](https://github.com/poliitika/people/blob/main/data/kz.json) |
 | Kosovo | [XK: 167](https://github.com/poliitika/people/blob/main/data/xk.json) |
-| Latvia | [LV: 1,611](https://github.com/poliitika/people/blob/main/data/lv.json) |
-| Liechtenstein | [LI: 410](https://github.com/poliitika/people/blob/main/data/li.json) |
-| Lithuania | [LT: 4,616](https://github.com/poliitika/people/blob/main/data/lt.json) |
-| Luxembourg | [LU: 1,828](https://github.com/poliitika/people/blob/main/data/lu.json) |
-| Malta | [MT: 361](https://github.com/poliitika/people/blob/main/data/mt.json) |
-| Moldova | [MD: 1,103](https://github.com/poliitika/people/blob/main/data/md.json) |
-| Monaco | [MC: 280](https://github.com/poliitika/people/blob/main/data/mc.json) |
-| Montenegro | [ME: 303](https://github.com/poliitika/people/blob/main/data/me.json) |
-| Netherlands | [NL: 15,788](https://github.com/poliitika/people/blob/main/data/nl.json) |
-| North Macedonia | [MK: 671](https://github.com/poliitika/people/blob/main/data/mk.json) |
-| Norway | [NO: 17,511](https://github.com/poliitika/people/blob/main/data/no.json) |
-| Poland | [PL: 28,944](https://github.com/poliitika/people/blob/main/data/pl.json) |
-| Portugal | [PT: 4,801](https://github.com/poliitika/people/blob/main/data/pt.json) |
-| Romania | [RO: 11,770](https://github.com/poliitika/people/blob/main/data/ro.json) |
-| Russia | [RU: 26,765](https://github.com/poliitika/people/blob/main/data/ru.json) |
+| Latvia | [LV: 1,636](https://github.com/poliitika/people/blob/main/data/lv.json) |
+| Liechtenstein | [LI: 420](https://github.com/poliitika/people/blob/main/data/li.json) |
+| Lithuania | [LT: 4,776](https://github.com/poliitika/people/blob/main/data/lt.json) |
+| Luxembourg | [LU: 1,871](https://github.com/poliitika/people/blob/main/data/lu.json) |
+| Malta | [MT: 418](https://github.com/poliitika/people/blob/main/data/mt.json) |
+| Moldova | [MD: 1,108](https://github.com/poliitika/people/blob/main/data/md.json) |
+| Monaco | [MC: 281](https://github.com/poliitika/people/blob/main/data/mc.json) |
+| Montenegro | [ME: 307](https://github.com/poliitika/people/blob/main/data/me.json) |
+| Netherlands | [NL: 15,993](https://github.com/poliitika/people/blob/main/data/nl.json) |
+| North Macedonia | [MK: 676](https://github.com/poliitika/people/blob/main/data/mk.json) |
+| Norway | [NO: 18,572](https://github.com/poliitika/people/blob/main/data/no.json) |
+| Poland | [PL: 29,430](https://github.com/poliitika/people/blob/main/data/pl.json) |
+| Portugal | [PT: 4,838](https://github.com/poliitika/people/blob/main/data/pt.json) |
+| Romania | [RO: 11,942](https://github.com/poliitika/people/blob/main/data/ro.json) |
+| Russia | [RU: 26,862](https://github.com/poliitika/people/blob/main/data/ru.json) |
 | San Marino | [SM: 995](https://github.com/poliitika/people/blob/main/data/sm.json) |
-| Serbia | [RS: 1,169](https://github.com/poliitika/people/blob/main/data/rs.json) |
-| Slovakia | [SK: 4,025](https://github.com/poliitika/people/blob/main/data/sk.json) |
-| Slovenia | [SI: 2,250](https://github.com/poliitika/people/blob/main/data/si.json) |
-| Spain | [ES: 46,980](https://github.com/poliitika/people/blob/main/data/es.json) |
-| Sweden | [SE: 14,027](https://github.com/poliitika/people/blob/main/data/se.json) |
-| Switzerland | [CH: 12,074](https://github.com/poliitika/people/blob/main/data/ch.json) |
-| Türkiye | [TR: 12,331](https://github.com/poliitika/people/blob/main/data/tr.json) |
-| Ukraine | [UA: 7,381](https://github.com/poliitika/people/blob/main/data/ua.json) |
-| United Kingdom | [GB: 51,931](https://github.com/poliitika/people/blob/main/data/gb.json) |
+| Serbia | [RS: 1,176](https://github.com/poliitika/people/blob/main/data/rs.json) |
+| Slovakia | [SK: 4,159](https://github.com/poliitika/people/blob/main/data/sk.json) |
+| Slovenia | [SI: 2,258](https://github.com/poliitika/people/blob/main/data/si.json) |
+| Spain | [ES: 47,253](https://github.com/poliitika/people/blob/main/data/es.json) |
+| Sweden | [SE: 15,941](https://github.com/poliitika/people/blob/main/data/se.json) |
+| Switzerland | [CH: 12,455](https://github.com/poliitika/people/blob/main/data/ch.json) |
+| Türkiye | [TR: 12,395](https://github.com/poliitika/people/blob/main/data/tr.json) |
+| Ukraine | [UA: 7,444](https://github.com/poliitika/people/blob/main/data/ua.json) |
+| United Kingdom | [GB: 52,275](https://github.com/poliitika/people/blob/main/data/gb.json) |
 | Vatican City | [VA: 1,050](https://github.com/poliitika/people/blob/main/data/va.json) |
 
 </details>
