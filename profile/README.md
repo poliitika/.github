@@ -1,6 +1,6 @@
 # Political datasets
 
-Look up birth and death dates for people in public life, or compare election results and parliamentary terms in Estonia (EE), Finland (FI), Latvia (LV) and Lithuania (LT). The Estonian datasets also cover parties, coalitions, referendums and individual results.
+The person index covers 17 European countries and 135,654 distinct IDs. It includes 126,291 birth dates and 54,649 death dates at the precision documented by each source. The [coverage reports](https://github.com/poliitika/people#people) describe the gaps. Compare election results and parliamentary terms in Estonia (EE), Finland (FI), Latvia (LV) and Lithuania (LT). The Estonian datasets also cover parties, coalitions, referendums and individual results.
 
 ## Browse the data
 
@@ -14,7 +14,7 @@ Each country link opens a JSON file on `main`. The number is the record count, n
 | [Political parties](https://github.com/poliitika/parties) | A registered or deregistered legal entity, with documented name changes and mergers | [EE: 34](https://github.com/poliitika/parties/blob/main/data/ee.json) |
 | [Referendums](https://github.com/poliitika/referendums) | A referendum, with separate results for each ballot question | [EE: 8](https://github.com/poliitika/referendums/blob/main/data/ee.json) |
 | [Candidacies](https://github.com/poliitika/candidacies) | One candidate’s result in one Riigikogu election, whether elected or not | [EE: 9,434](https://github.com/poliitika/candidacies/blob/main/data/ee.json) |
-| [People](https://github.com/poliitika/people) | A person with source evidence and available birth and death dates | [EE: 27,904](https://github.com/poliitika/people/blob/main/data/ee.json) · [FI: 17,908](https://github.com/poliitika/people/blob/main/data/fi.json) · [LV: 1,455](https://github.com/poliitika/people/blob/main/data/lv.json) · [LT: 3,678](https://github.com/poliitika/people/blob/main/data/lt.json) |
+| [People](https://github.com/poliitika/people) | A person with source evidence and available birth and death dates | [AD: 364](https://github.com/poliitika/people/blob/main/data/ad.json) · [BE: 9,807](https://github.com/poliitika/people/blob/main/data/be.json) · [CZ: 11,356](https://github.com/poliitika/people/blob/main/data/cz.json) · [DK: 6,826](https://github.com/poliitika/people/blob/main/data/dk.json) · [EE: 28,870](https://github.com/poliitika/people/blob/main/data/ee.json) · [FI: 17,908](https://github.com/poliitika/people/blob/main/data/fi.json) · [IS: 696](https://github.com/poliitika/people/blob/main/data/is.json) · [IE: 3,464](https://github.com/poliitika/people/blob/main/data/ie.json) · [LV: 1,611](https://github.com/poliitika/people/blob/main/data/lv.json) · [LI: 410](https://github.com/poliitika/people/blob/main/data/li.json) · [LT: 4,616](https://github.com/poliitika/people/blob/main/data/lt.json) · [LU: 1,828](https://github.com/poliitika/people/blob/main/data/lu.json) · [MT: 361](https://github.com/poliitika/people/blob/main/data/mt.json) · [NL: 15,788](https://github.com/poliitika/people/blob/main/data/nl.json) · [NO: 17,511](https://github.com/poliitika/people/blob/main/data/no.json) · [SK: 4,025](https://github.com/poliitika/people/blob/main/data/sk.json) · [SE: 14,027](https://github.com/poliitika/people/blob/main/data/se.json) |
 
 ## Connecting the datasets
 
@@ -40,11 +40,11 @@ For non-personal corrections, check the record's optional `flags` for unresolved
 
 ## People and privacy
 
-The four person files and the Estonian results contain personal data. Birth and death coverage varies by source. An absent death date leaves vital status unknown. Do not post personal details in public issues or pull requests.
+The country files in the person index and the Estonian results contain personal data. Birth and death coverage varies by source. An absent death date leaves vital status unknown. Do not post personal details in public issues or pull requests.
 
 The following limits apply to all datasets, including offices, membership and events:
 
-1. The person index accepts sourced public biographies without a linked candidacy in all four countries. Check the [coverage and evidence for each country](https://github.com/poliitika/people#people) before using it. Never link people by name alone.
+1. The person index accepts sourced public biographies without a linked candidacy in every country it covers. Check the [coverage and evidence for each country](https://github.com/poliitika/people#people) before using it. Never link people by name alone.
 2. Outside this index, retain the existing limit to documented public candidacies. Keep the official evidence for each link. Exclude personal details from logs and issues. Do not download party membership lists for filtering.
 3. Never request, read, hash or match national personal identification codes. For an eligible person, assign a random UUIDv4 once and reuse it across countries and datasets. This is a project identifier, not anonymization.
 4. Standing on a party list does not prove party membership. Any membership record requires both an eligible candidate and separate evidence. Public availability alone does not establish a legal basis. Assess lawful processing, necessity, retention and corrections before adding personal data.
