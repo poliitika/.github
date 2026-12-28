@@ -2,7 +2,7 @@
 
 Compare election results and parliamentary terms in Estonia (EE), Finland (FI), Latvia (LV) and Lithuania (LT). The Estonian datasets also cover individual candidacies, referendums, cabinets and parties.
 
-The [person index](https://github.com/poliitika/people) links 25,134 people to 25,462 candidacies in 13 Estonian elections. The coverage is partial. Releases v0.2.0 through v0.7.1 include a wider population. See the [scope review and roadmap](https://github.com/poliitika/people/blob/main/docs/ROADMAP.md).
+The [person index](https://github.com/poliitika/people) links 25,134 people to 25,508 candidacies in 13 Estonian elections. The results identify all 909 initial Riigikogu mandates from 1992 to 2023 and all seven Estonian winners in the 2024 European Parliament election. Person links remain partial. Releases v0.2.0 through v0.7.1 include a wider population. See the [scope review and roadmap](https://github.com/poliitika/people/blob/main/docs/ROADMAP.md).
 
 ## Browse the data
 
@@ -15,7 +15,7 @@ Each country link opens a JSON file on `main`. The number is the record count, n
 | [Governments](https://github.com/poliitika/governments) | A cabinet, including changes in governing partners when documented | [EE: 53](https://github.com/poliitika/governments/blob/main/data/ee.json) |
 | [Political parties](https://github.com/poliitika/parties) | A registered or deregistered legal entity, with documented name changes and mergers | [EE: 34](https://github.com/poliitika/parties/blob/main/data/ee.json) |
 | [Referendums](https://github.com/poliitika/referendums) | A referendum, with separate results for each ballot question | [EE: 8](https://github.com/poliitika/referendums/blob/main/data/ee.json) |
-| [Candidacies](https://github.com/poliitika/candidacies) | One appearance on a municipal or European Parliament candidate list or in Riigikogu results | [EE: 33,505](https://github.com/poliitika/candidacies/blob/main/data/ee.json) |
+| [Candidacies](https://github.com/poliitika/candidacies) | One candidacy in an Estonian municipal, European Parliament or Riigikogu election | [EE: 33,512](https://github.com/poliitika/candidacies/blob/main/data/ee.json) |
 | [People](https://github.com/poliitika/people) | One person with a verified link to at least one direct public election | [EE: 25,134](https://github.com/poliitika/people/blob/main/data/ee.json) |
 
 ## Connecting the datasets
@@ -24,11 +24,12 @@ Each country link opens a JSON file on `main`. The number is the record count, n
 - For an assembly election, look up its `assembly_id` in the parliamentary snapshot’s `assemblies` map.
 - Estonia's parliamentary snapshot also records Maapäev, Asutav Kogu and Rahvuskogu in `assemblies`. [Assembly dates and sources](https://github.com/poliitika/parliaments#other-representative-assemblies)
 - **From a cabinet to a party:** follow a coalition partner’s `party_id` to the party register. Earlier records may have historical labels only. A change of name does not create a new party ID.
+- For initial winners, select candidacies with `elected: true`. A missing outcome gives no information about success. Later service as a substitute is a separate question.
 - To find the person for a candidacy, follow `person_id` when present. An unlinked result is not proof of a different person. See the [person index coverage report](https://github.com/poliitika/people/blob/main/docs/COVERAGE.md) for links by election year and gaps in the archive.
 
 ## Using data in production
 
-For the electoral scope correction, pin [people](https://github.com/poliitika/people/tree/01bac909190caadbab7c67719ae2b4e63183380b) and [candidacies](https://github.com/poliitika/candidacies/tree/f05b935439ae9347330668ba91dac509ce53893c) together. For other data, choose a [versioned release](https://github.com/poliitika/.github/blob/main/docs/RELEASES.md) per dataset. If there is no release, pin a reviewed commit instead of tracking `main`. Download the country files you need, verify their SHA-256 checksums and read them locally. See the [elections examples](https://github.com/poliitika/elections/blob/main/docs/USAGE.md) for PHP, Node.js and Python. No API key is required.
+For initial election outcomes, pin [elections](https://github.com/poliitika/elections/tree/8ead1fb749c07c2cbf0ca61f4771b1d58a9b0098), [people](https://github.com/poliitika/people/tree/49ebce365e14e84bc100a19878842ac6c81d429f) and [candidacies](https://github.com/poliitika/candidacies/tree/3ab64ee867aa5b0120967bbf8dedf30d1fcd22b7) together. For other data, choose a [versioned release](https://github.com/poliitika/.github/blob/main/docs/RELEASES.md) per dataset. If there is no release, pin a reviewed commit instead of tracking `main`. Download the country files you need, verify their SHA-256 checksums and read them locally. See the [elections examples](https://github.com/poliitika/elections/blob/main/docs/USAGE.md) for PHP, Node.js and Python. No API key is required.
 
 ## Reading and contributing data
 
@@ -44,7 +45,7 @@ For non-personal corrections, check the record's optional `flags` for unresolved
 
 The country files in the person index and the Estonian results contain personal data. Do not post personal details in public issues or pull requests.
 
-These limits apply to all datasets.
+Map the election first. Verify the initial seat allocation and link elected candidates before expanding coverage to the remaining candidates. Apply the following limits to all datasets.
 
 1. Include only people who voluntarily stood for political office in a public election decided directly by voters, whether they won or lost. Require official electoral evidence and a link to the specific contest. Check how the office was filled in that jurisdiction and year. Never match people by name alone.
 2. Exclude appointments, indirect elections and unrelated offices, including for eligible candidates. A biography or office directory cannot establish candidacy. Record a ballot label only for the relevant contest. Do not collect organizational affiliations or membership histories. Never download membership lists for filtering.
