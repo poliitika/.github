@@ -26,19 +26,15 @@ def git(repo, *args):
 
 
 def check_people(repo):
-    changes = git(repo, 'diff', '--cached', '--name-status', '--no-renames', '--diff-filter=AM', '--', 'data')
-    for change in changes.splitlines():
-        status, path = change.split('\t', 1)
+    changes = git(repo, 'diff', '--cached', '--name-only', '--no-renames', '--diff-filter=AM', '--', 'data')
+    for path in changes.splitlines():
         if not re.fullmatch(r'data/[a-z]{2}\.json', path):
             return 'Unexpected file in people/data'
-        old = {} if status == 'A' else json.loads(git(repo, 'show', 'HEAD:' + path))['people']
         staged = json.loads(git(repo, 'show', ':' + path))['people']
         results = None
         for key, person in staged.items():
-            if old.get(key) == person:
-                continue
             if not person.get('candidacy_ids'):
-                return f'{path}: new or changed person without a candidacy'
+                return f'{path}: person without a candidacy'
             if results is None:
                 results = json.loads(git(ROOT / 'candidacies', 'show', 'HEAD:' + path))['candidacies']
             if any(results.get(cid, {}).get('person_id') != key for cid in person['candidacy_ids']):

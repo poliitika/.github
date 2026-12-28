@@ -18,7 +18,7 @@ Example: a Finnish correction bumps the whole package's patch version. Release n
 
 ## Publish a reviewed snapshot
 
-1. Merge changes, check out the approved commit and run the [checks](../README.md) plus dataset tests. Ensure the checkout is clean. Review source permissions before public distribution. For `people`, require [official evidence of voluntary candidacy in a direct public election](../profile/README.md#people-and-privacy) for every country record. The inventory audit alone cannot authorize release.
+1. Merge changes, check out the approved commit and run the [checks](../README.md) plus dataset tests. Ensure the checkout is clean. Review source permissions before public distribution. For `people`, require [official evidence of voluntary candidacy in a direct public election](../profile/README.md#people-and-privacy) for every country record. Pin the matching candidacy commit and describe changes to country and ID coverage.
 2. From the dataset root, prepare assets outside the repository. GitHub provides the tagged source ZIP automatically. Each country file and the matching schema are also individual assets.
 
 ```sh

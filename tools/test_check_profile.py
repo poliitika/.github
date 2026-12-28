@@ -54,7 +54,7 @@ class ProfileTest(unittest.TestCase):
         self.git(repo, 'rm', '-q', 'data/ee.json')
         self.assertIn('Outdated: [EE: 0]', self.git(repo, 'commit', '-qm', 'Remove country'))
 
-    def test_changed_people_require_reciprocal_candidacies(self):
+    def test_every_staged_person_requires_reciprocal_candidacies(self):
         profile = self.shared / 'profile/README.md'
         profile.parent.mkdir()
         profile.write_text('[People](https://github.com/poliitika/people)')
@@ -81,11 +81,11 @@ class ProfileTest(unittest.TestCase):
         self.git(people, 'commit', '--no-verify', '-qm', 'Legacy fixture')
         rows['candidate'] = {'candidacy_ids': ['result']}
         stage_people()
-        self.git(people, 'commit', '-qm', 'Linked person')
-        legacy['name'] = 'Changed'
-        stage_people()
         data.write_text('{"people": {}}')
         self.assertIn('without a candidacy', self.git(people, 'commit', '-qm', 'Edit', ok=False))
         legacy['candidacy_ids'] = ['result']
         stage_people()
         self.assertIn('reciprocal', self.git(people, 'commit', '-qm', 'Wrong link', ok=False))
+        del rows['legacy']
+        stage_people()
+        self.git(people, 'commit', '-qm', 'Linked person')
