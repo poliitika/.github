@@ -1,6 +1,8 @@
 # Political datasets
 
-The [person index](https://github.com/poliitika/people) connects 593,692 person IDs across 51 European countries. Use the same ID to follow a person across countries, periods and different spellings of their name. Compare election results and parliamentary terms in Estonia (EE), Finland (FI), Latvia (LV) and Lithuania (LT). The Estonian datasets also cover parties, coalitions, referendums and individual results.
+Compare election results and parliamentary terms in Estonia (EE), Finland (FI), Latvia (LV) and Lithuania (LT). The Estonian datasets also cover individual candidacies, referendums, cabinets and parties.
+
+**The [person index](https://github.com/poliitika/people) is under review.** Of 593,692 distinct IDs in v0.7.1, 1,063 link to 1,391 Estonian parliamentary candidacies. The full inventory includes people selected by public office alone. See the [scope review](https://github.com/poliitika/people/blob/main/docs/ROADMAP.md#scope-review) before using any counts.
 
 ## Browse the data
 
@@ -14,10 +16,10 @@ Each country link opens a JSON file on `main`. The number is the record count, n
 | [Political parties](https://github.com/poliitika/parties) | A registered or deregistered legal entity, with documented name changes and mergers | [EE: 34](https://github.com/poliitika/parties/blob/main/data/ee.json) |
 | [Referendums](https://github.com/poliitika/referendums) | A referendum, with separate results for each ballot question | [EE: 8](https://github.com/poliitika/referendums/blob/main/data/ee.json) |
 | [Candidacies](https://github.com/poliitika/candidacies) | One candidate’s result in one Riigikogu election, whether elected or not | [EE: 9,434](https://github.com/poliitika/candidacies/blob/main/data/ee.json) |
-| [People](https://github.com/poliitika/people) | A person in public life with a persistent ID, a display name and source evidence | [51 countries](https://github.com/poliitika/people#country-files) |
+| [People](https://github.com/poliitika/people) | A person ID in a country file. Only records with verified electoral participation qualify | [51 countries](https://github.com/poliitika/people#country-files) |
 
 <details>
-<summary>Browse the person index by country</summary>
+<summary>Historical person inventory by country, including unverified records</summary>
 
 | Country | Person IDs |
 | --- | ---: |
@@ -101,12 +103,12 @@ For non-personal corrections, check the record's optional `flags` for unresolved
 
 The country files in the person index and the Estonian results contain personal data. Do not post personal details in public issues or pull requests.
 
-The following limits apply to all datasets, including offices, membership and events:
+These limits apply to all datasets.
 
-1. The person index accepts sourced public biographies without a linked candidacy in every country it covers. Check the [coverage and evidence for each country](https://github.com/poliitika/people#people) before using it. Never link people by name alone.
-2. Outside this index, retain the existing limit to documented public candidacies. Keep the official evidence for each link. Exclude personal details from logs and issues. Do not download party membership lists for filtering.
-3. Never request, read, hash or match national personal identification codes. For an eligible person, assign a random UUIDv4 once and reuse it across countries and datasets. This is a project identifier, not anonymization.
-4. Standing on a party list does not prove party membership. Any membership record requires both an eligible candidate and separate evidence. Public availability alone does not establish a legal basis. Assess lawful processing, necessity, retention and corrections before adding personal data.
+1. Include only people who voluntarily stood for political office in a public election decided directly by voters, whether they won or lost. Require official electoral evidence and a link to the specific contest. Check how the office was filled in that jurisdiction and year. Never match people by name alone.
+2. Exclude appointments, indirect elections and unrelated offices, including for eligible candidates. A biography or office directory cannot establish candidacy. Record a ballot label only for the relevant contest. Do not collect organizational affiliations or membership histories. Never download membership lists for filtering.
+3. Never request, read, hash or match national personal identification codes. Assign an eligible person a random UUIDv4 once. A shared ID remains personal data. Verify each country record independently. Keep personal details out of issues and logs.
+4. Assess lawful processing, necessity, source terms, retention and corrections before adding or redistributing personal data. Neither candidacy nor public availability establishes a legal basis by itself. Follow the [inclusion and correction rules](https://github.com/poliitika/people/blob/main/docs/CONTRIBUTING.md).
 
 ## License
 

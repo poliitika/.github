@@ -26,6 +26,8 @@ done
 
 Commit dataset changes first. The hook checks staged country files against the committed profile and suggests corrected links and counts. Review changes in scope, schema, tools, privacy and licensing manually, including the repository's GitHub description. Then update and commit `profile/README.md` here. A mismatch blocks the profile commit, not the dataset commit. The hook runs offline and never edits, stages or publishes files.
 
+In `people`, the hook also blocks new or changed person records without a reciprocal link in the sibling `candidacies` commit. Commit verified candidacies first. Unchanged legacy records can remain during review. Before publication, run the [full electoral checks](https://github.com/poliitika/people#checks) and verify each contest against the [inclusion rules](profile/README.md#people-and-privacy).
+
 ## Institutional timeline
 
 With matching local `elections` and `parliaments` checkouts alongside this repository, run from their parent directory:

@@ -18,7 +18,7 @@ Example: a Finnish correction bumps the whole package's patch version. Release n
 
 ## Publish a reviewed snapshot
 
-1. Merge changes, check out the approved commit and run the [checks](../README.md) plus dataset tests. Ensure the checkout is clean. Review source permissions before public distribution.
+1. Merge changes, check out the approved commit and run the [checks](../README.md) plus dataset tests. Ensure the checkout is clean. Review source permissions before public distribution. For `people`, require [official evidence of voluntary candidacy in a direct public election](../profile/README.md#people-and-privacy) for every country record. The inventory audit alone cannot authorize release.
 2. From the dataset root, prepare assets outside the repository. GitHub provides the tagged source ZIP automatically. Each country file and the matching schema are also individual assets.
 
 ```sh
@@ -29,6 +29,13 @@ changed=ee
 commit=$(git rev-parse HEAD)
 test -z "$(git status --porcelain)"
 test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$commit"
+if [ "$repo" = people ]; then
+  python3 -I ../.github/tools/validate.py . ../candidacies ../elections
+  for file in data/*.json; do
+    python3 -I ../candidacies/tools/validate.py "../candidacies/$file" "../elections/$file"
+    python3 -I tools/check_links.py "$file" "../candidacies/$file" "../elections/$file"
+  done
+fi
 assets=$(mktemp -d)
 cp data/*.json *.schema.json LICENSE README.md "$assets/"
 (cd "$assets" && sha256sum *.json LICENSE README.md > SHA256SUMS)

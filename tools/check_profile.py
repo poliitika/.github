@@ -25,6 +25,26 @@ def git(repo, *args):
     return subprocess.check_output(['git', '-C', repo, *args], env=env, text=True)
 
 
+def check_people(repo):
+    changes = git(repo, 'diff', '--cached', '--name-status', '--no-renames', '--diff-filter=AM', '--', 'data')
+    for change in changes.splitlines():
+        status, path = change.split('\t', 1)
+        if not re.fullmatch(r'data/[a-z]{2}\.json', path):
+            return 'Unexpected file in people/data'
+        old = {} if status == 'A' else json.loads(git(repo, 'show', 'HEAD:' + path))['people']
+        staged = json.loads(git(repo, 'show', ':' + path))['people']
+        results = None
+        for key, person in staged.items():
+            if old.get(key) == person:
+                continue
+            if not person.get('candidacy_ids'):
+                return f'{path}: new or changed person without a candidacy'
+            if results is None:
+                results = json.loads(git(ROOT / 'candidacies', 'show', 'HEAD:' + path))['candidacies']
+            if any(results.get(cid, {}).get('person_id') != key for cid in person['candidacy_ids']):
+                return f'{path}: missing reciprocal link in committed candidacies'
+
+
 def check(repo, profile, staged):
     name = repo.name
     collection = 'terms' if name == 'parliaments' else name
@@ -61,6 +81,11 @@ def main():
             print('Review .github/profile/README.md if scope, usage, privacy or licensing changed.', file=sys.stderr)
         if current == shared and PROFILE not in changed:
             return 0
+        if current.name == 'people':
+            issue = check_people(current)
+            if issue:
+                print(issue, file=sys.stderr)
+                return 1
     if hook and current != shared:
         profile = git(shared, 'show', 'HEAD:' + PROFILE)
         repos = [current]
