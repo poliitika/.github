@@ -45,7 +45,7 @@ Each country link opens a JSON file on `main`. The number is the record count, n
 
 ## Using data in production
 
-For initial election outcomes, pin [elections](https://github.com/poliitika/elections/tree/e6f6ee5c04cd5a03bc03694ab656b39ad590839e), [people](https://github.com/poliitika/people/tree/3da5a47aa6df33e300ace36523eac98661dbbc1e) and [candidacies](https://github.com/poliitika/candidacies/tree/b3c19bf126488bf59cd4230c40f01168a313bb94) together. For other data, choose a [versioned release](https://github.com/poliitika/.github/blob/main/docs/RELEASES.md) per dataset. If there is no release, pin a reviewed commit instead of tracking `main`. Download the country files you need, verify their SHA-256 checksums and read them locally. See the [elections examples](https://github.com/poliitika/elections/blob/main/docs/USAGE.md) for PHP, Node.js and Python. No API key is required.
+For initial election outcomes, pin [elections](https://github.com/poliitika/elections/tree/3ae63f0492d426bec83384ebd75cd18b5b1f6f19), [people](https://github.com/poliitika/people/tree/b07e63f8f850c0c1e9a354fd31ad4461d3c22df7) and [candidacies](https://github.com/poliitika/candidacies/tree/36949f70a9f5d32c32ddf11a226d075ed75b8bcc) together. For other data, choose a [versioned release](https://github.com/poliitika/.github/blob/main/docs/RELEASES.md) per dataset. If there is no release, pin a reviewed commit instead of tracking `main`. Download the country files you need, verify their SHA-256 checksums and read them locally. See the [elections examples](https://github.com/poliitika/elections/blob/main/docs/USAGE.md) for PHP, Node.js and Python. No API key is required.
 
 ## Reading and contributing data
 
