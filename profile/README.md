@@ -45,11 +45,11 @@ Each country link opens a JSON file on `main`. The number is the record count, n
 
 ## Using data in production
 
-For initial election outcomes, pin [elections](https://github.com/poliitika/elections/tree/7606406981c59723ac1981d5183a6b7b6f60320e), [people](https://github.com/poliitika/people/tree/5b6a4a797a1b141a772652c573839db66f0b665c) and [candidacies](https://github.com/poliitika/candidacies/tree/d044532a934f10c9a17a4f140c257098e6e525ed) together. For other data, choose a [versioned release](https://github.com/poliitika/.github/blob/main/docs/RELEASES.md) per dataset. If there is no release, pin a reviewed commit instead of tracking `main`. Download the country files you need, verify their SHA-256 checksums and read them locally. See the [elections examples](https://github.com/poliitika/elections/blob/main/docs/USAGE.md) for PHP, Node.js and Python. No API key is required.
+For initial election outcomes, pin [elections](https://github.com/poliitika/elections/tree/7606406981c59723ac1981d5183a6b7b6f60320e), [people](https://github.com/poliitika/people/tree/f722ce595b827dacd5373c30a6e49894cfe9adc4) and [candidacies](https://github.com/poliitika/candidacies/tree/d490a373b846c572410f460aadb45b99d847fe02) together. For other data, choose a [versioned release](https://github.com/poliitika/.github/blob/main/docs/RELEASES.md) per dataset. If there is no release, pin a reviewed commit instead of tracking `main`. Download the country files you need, verify their SHA-256 checksums and read them locally. See the [elections examples](https://github.com/poliitika/elections/blob/main/docs/USAGE.md) for PHP, Node.js and Python. No API key is required.
 
 ## Reading and contributing data
 
-For non-personal corrections, check the record's optional `flags` for unresolved questions and their last review dates. [Report an issue or propose a correction](https://github.com/poliitika/.github/blob/main/docs/CONTRIBUTING.md).
+Check the record's optional `flags` for unresolved questions and their last review dates. [Open an issue or submit a pull request](https://github.com/poliitika/.github/blob/main/docs/CONTRIBUTING.md) in the relevant repository.
 
 - Use `data/<country_code>.json`. The filename, `country_code` and every institutional ID prefix must agree. Use lowercase ISO 3166-1 alpha-2 codes. Pin a commit for reproducible results.
 - JSON fields, enum values, schemas, documentation and tooling are in English. Preserve official names in their original language. Use UTF-8 and ISO 8601 calendar dates.
@@ -59,14 +59,14 @@ For non-personal corrections, check the record's optional `flags` for unresolved
 
 ## People and privacy
 
-The country files in the person index and the Estonian results contain personal data. Do not post personal details in public issues or pull requests.
+For corrections to [people](https://github.com/poliitika/people/blob/main/docs/CONTRIBUTING.md) or [candidacies](https://github.com/poliitika/candidacies/blob/main/docs/CONTRIBUTING.md), cite the record and official source. Issues and pull requests are public. Leave out identity documents, contact details and private correspondence.
 
 Map the election first. Verify the initial seat allocation and link elected candidates before expanding coverage to the remaining candidates. Apply the following limits to all datasets.
 
 1. Include only people who voluntarily stood for political office in a public election decided directly by voters, whether they won or lost. Require official electoral evidence and a link to the specific contest. Check how the office was filled in that jurisdiction and year. Never match people by name alone.
 2. Exclude appointments, indirect elections and unrelated offices, including for eligible candidates. A biography or office directory cannot establish candidacy. Record a ballot label only for the relevant contest. Do not collect organizational affiliations or membership histories. Never download membership lists for filtering.
 3. Never request, read, hash or match national personal identification codes. Assign an eligible person a random UUIDv4 once. A shared ID remains personal data. Verify each country record independently. Keep personal details out of issues and logs.
-4. Assess lawful processing, necessity, source terms, retention and corrections before adding or redistributing personal data. Neither candidacy nor public availability establishes a legal basis by itself. Follow the [inclusion and correction rules](https://github.com/poliitika/people/blob/main/docs/CONTRIBUTING.md).
+4. Voluntary candidacy and the official result are public electoral facts. Check [source terms and the purpose of reuse](https://github.com/poliitika/people/blob/main/docs/PUBLICATION.md) for each dataset. Assess the need and legal basis for any further links, retention and redistribution.
 
 ## License
 

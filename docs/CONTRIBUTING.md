@@ -1,6 +1,8 @@
 # Report uncertainty or correct a record
 
-Open an issue in the relevant dataset repository with the country, record ID, disputed value and a public source. If you have a fix, fork the repository or create a branch, commit the smallest supported change to `data/<country_code>.json` and open a pull request. Cite the source, the date you checked it and why the change is warranted. Do not include personal data in notes, issues, attachments or commit history.
+Open an issue in the relevant dataset repository with the country, record ID, disputed field and a public source. If you have a fix, fork the repository or create a branch, commit the smallest supported change to `data/<country_code>.json` and open a pull request. Cite the source, the date you checked it and why the change is warranted.
+
+This also applies to [people](https://github.com/poliitika/people/blob/main/docs/CONTRIBUTING.md) and [candidacies](https://github.com/poliitika/candidacies/blob/main/docs/CONTRIBUTING.md). One issue or pull request is enough for linked records. These discussions and changes are public. Use the record reference to avoid repeating personal details. Do not attach identity documents, contact details or private correspondence.
 
 ## Sources
 
