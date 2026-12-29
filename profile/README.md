@@ -2,13 +2,15 @@
 
 Compare election results and parliamentary terms in Estonia (EE), Finland (FI), Latvia (LV) and Lithuania (LT). The Estonian datasets also cover individual candidacies, referendums, cabinets and parties.
 
-The [person index](https://github.com/poliitika/people) links 25,136 people to 27,563 candidacies in 17 Estonian elections. The candidacy data includes 4,341 initial mandates. We linked 4,176 of them to 2,672 people.
+The [person index](https://github.com/poliitika/people) links 25,136 people to 29,184 candidacies in 17 Estonian elections. The candidacy data includes 7,292 initial mandates. We linked 7,127 of them to 4,705 people.
 
 | Estonian elections | Initial mandates | Linked to a person |
 | --- | ---: | ---: |
 | Riigikogu, 1992–2023 | 909 | 750 |
 | European Parliament, 2004–2024 | 31 | 31 |
-| Municipal councils, 2021 and 2025 | 3,401 | 3,395 |
+| Municipal councils, 2013 | 2,951 | 2,949 |
+| Municipal councils, 2021 | 1,717 | 1,716 |
+| Municipal councils, 2025 | 1,684 | 1,681 |
 
 The [2017 council results](https://github.com/poliitika/elections/blob/main/docs/CONTRIBUTING.md#initial-council-mandates-in-2017) cover a further 1,729 seats in 79 councils. These are aggregate results only.
 
@@ -25,7 +27,7 @@ Each country link opens a JSON file on `main`. The number is the record count, n
 | [Governments](https://github.com/poliitika/governments) | A cabinet, including changes in governing partners when documented | [EE: 53](https://github.com/poliitika/governments/blob/main/data/ee.json) |
 | [Political parties](https://github.com/poliitika/parties) | A registered or deregistered legal entity, with documented name changes and mergers | [EE: 34](https://github.com/poliitika/parties/blob/main/data/ee.json) |
 | [Referendums](https://github.com/poliitika/referendums) | A referendum, with separate results for each ballot question | [EE: 8](https://github.com/poliitika/referendums/blob/main/data/ee.json) |
-| [Candidacies](https://github.com/poliitika/candidacies) | One candidacy in an Estonian municipal, European Parliament or Riigikogu election | [EE: 35,294](https://github.com/poliitika/candidacies/blob/main/data/ee.json) |
+| [Candidacies](https://github.com/poliitika/candidacies) | One candidacy in an Estonian municipal, European Parliament or Riigikogu election | [EE: 36,915](https://github.com/poliitika/candidacies/blob/main/data/ee.json) |
 | [People](https://github.com/poliitika/people) | One person with a verified link to at least one direct public election | [EE: 25,136](https://github.com/poliitika/people/blob/main/data/ee.json) |
 
 ## Connecting the datasets
@@ -40,7 +42,7 @@ Each country link opens a JSON file on `main`. The number is the record count, n
 
 ## Using data in production
 
-For initial election outcomes, pin [elections](https://github.com/poliitika/elections/tree/23c1d845d6b70536793fa49eb6b34340f4719780), [people](https://github.com/poliitika/people/tree/58daddbe5e1d0728961fcd3c9bed23a084c404ae) and [candidacies](https://github.com/poliitika/candidacies/tree/8967b4542cd8d7e0f196782e95536ff61cb62c0a) together. For other data, choose a [versioned release](https://github.com/poliitika/.github/blob/main/docs/RELEASES.md) per dataset. If there is no release, pin a reviewed commit instead of tracking `main`. Download the country files you need, verify their SHA-256 checksums and read them locally. See the [elections examples](https://github.com/poliitika/elections/blob/main/docs/USAGE.md) for PHP, Node.js and Python. No API key is required.
+For initial election outcomes, pin [elections](https://github.com/poliitika/elections/tree/cf6d4cd34b0d700ca3c8cb6f9c828873309dfd45), [people](https://github.com/poliitika/people/tree/680c512df1dfb10b9d3e6ff5d4d01ed12622b8c5) and [candidacies](https://github.com/poliitika/candidacies/tree/c378e23687fed6c61f9b01ccacc2576d1573cbb8) together. For other data, choose a [versioned release](https://github.com/poliitika/.github/blob/main/docs/RELEASES.md) per dataset. If there is no release, pin a reviewed commit instead of tracking `main`. Download the country files you need, verify their SHA-256 checksums and read them locally. See the [elections examples](https://github.com/poliitika/elections/blob/main/docs/USAGE.md) for PHP, Node.js and Python. No API key is required.
 
 ## Reading and contributing data
 
