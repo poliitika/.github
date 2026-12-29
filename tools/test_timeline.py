@@ -42,9 +42,12 @@ class TimelineTest(unittest.TestCase):
 
     def test_rerun_follows_original_rounds_without_another_term(self):
         rerun = {'election_date': '2024-02-01', 'runoff_date': '2024-02-15', 'districts': {'3': 'runoff'}}
-        self.election['mixed_member'] = {'runoff': {'election_date': '2024-01-08'}, 'rerun': rerun}
+        later = {'election_date': '2024-03-01', 'districts': {'3': 'first_round'}}
+        self.election['mixed_member'] = {'runoff': {'election_date': '2024-01-08'}, 'rerun': rerun, 'later_reruns': [later]}
         events = [e for e in timeline('lv', self.data)['events'] if e['collection'] == 'elections']
-        self.assertEqual([e['type'] for e in events[2:]], ['parliamentary_rerun', 'parliamentary_rerun_runoff'])
+        self.assertEqual([e['type'] for e in events[2:]],
+                         ['parliamentary_rerun', 'parliamentary_rerun_runoff', 'parliamentary_rerun'])
+        self.assertEqual(events[-1]['date'], later['election_date'])
         self.assertEqual(len({e['record_id'] for e in events}), 1)
         self.assertEqual(sum('term_id' in e for e in events), 1)
         for field in ('election_date', 'runoff_date'):
@@ -53,6 +56,9 @@ class TimelineTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'rerun'):
                 timeline('lv', self.data)
             rerun[field] = original
+        later['election_date'] = rerun['runoff_date']
+        with self.assertRaisesRegex(ValueError, 'rerun date'):
+            timeline('lv', self.data)
 
     def test_municipal_poll_does_not_start_a_parliamentary_term(self):
         key = 'lv:election:municipal:2024'

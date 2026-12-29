@@ -48,11 +48,13 @@ def timeline(country, snapshots):
                     dates.append((seat['effective_on'], 'additional_seat', 'additional_seat', seat))
             elif collection == 'elections' and 'mixed_member' in row:
                 tiers = row['mixed_member']
-                rerun = tiers.get('rerun', {})
                 previous = row.get('election_end_date', row['election_date'])
-                for kind, day in [('runoff', tiers.get('runoff', {}).get('election_date')),
-                                  ('rerun', rerun.get('election_date')),
-                                  ('rerun_runoff', rerun.get('runoff_date'))]:
+                rounds = [('runoff', tiers.get('runoff', {}).get('election_date'))]
+                if 'rerun' in tiers:
+                    for rerun in [tiers['rerun'], *tiers.get('later_reruns', [])]:
+                        rounds.append(('rerun', rerun['election_date']))
+                        rounds.append(('rerun_runoff', rerun.get('runoff_date')))
+                for kind, day in rounds:
                     if day is not None:
                         if day <= previous:
                             raise ValueError(f'Inconsistent {kind} date for {key}')
