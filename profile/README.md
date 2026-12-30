@@ -2,7 +2,7 @@
 
 Compare election results and parliamentary terms in Estonia (EE), Finland (FI), Latvia (LV) and Lithuania (LT). Individual candidacies cover all four countries. The Estonian datasets also cover referendums, cabinets and parties.
 
-The [person index](https://github.com/poliitika/people) links 26,192 people to 30,633 candidacies in 34 elections. The [candidacy dataset](https://github.com/poliitika/candidacies) covers 41,388 candidacies in 35 elections. Of 11,765 initial wins, 8,576 link to 5,761 people.
+The [person index](https://github.com/poliitika/people) links 26,219 people to 30,660 candidacies in 36 elections. The [candidacy dataset](https://github.com/poliitika/candidacies) covers 41,666 candidacies in 37 elections. Of 12,043 initial wins, 8,603 link to 5,788 people.
 
 | Elections | Initial mandates | Linked to a person |
 | --- | ---: | ---: |
@@ -14,7 +14,7 @@ The [person index](https://github.com/poliitika/people) links 26,192 people to 3
 | Estonian municipal councils, 2025 | 1,684 | 1,681 |
 | Finnish Eduskunta, 1995–2023 | 1,600 | 852 |
 | Latvian Saeima, 2014–2022 | 300 | 200 |
-| Lithuanian Seimas, 2004–2024 | 844 | 273 |
+| Lithuanian Seimas, 1996–2024 | 1,122 | 300 |
 
 The [2017 council results](https://github.com/poliitika/people/blob/main/docs/COVERAGE.md#municipal-councils-in-2017) identify the winning entries in all 79 councils. Linking them to people in other elections requires independent evidence.
 
@@ -31,8 +31,8 @@ Each country link opens a JSON file on `main`. The number is the record count, n
 | [Governments](https://github.com/poliitika/governments) | A cabinet, including changes in governing partners when documented | [EE: 53](https://github.com/poliitika/governments/blob/main/data/ee.json) |
 | [Political parties](https://github.com/poliitika/parties) | A registered or deregistered legal entity, with documented name changes and mergers | [EE: 34](https://github.com/poliitika/parties/blob/main/data/ee.json) |
 | [Referendums](https://github.com/poliitika/referendums) | A referendum, with separate results for each ballot question | [EE: 8](https://github.com/poliitika/referendums/blob/main/data/ee.json) |
-| [Candidacies](https://github.com/poliitika/candidacies) | One parliamentary candidacy, or in Estonia also a municipal or European Parliament candidacy | [EE: 38,644](https://github.com/poliitika/candidacies/blob/main/data/ee.json) · [FI: 1,600](https://github.com/poliitika/candidacies/blob/main/data/fi.json) · [LV: 300](https://github.com/poliitika/candidacies/blob/main/data/lv.json) · [LT: 844](https://github.com/poliitika/candidacies/blob/main/data/lt.json) |
-| [People](https://github.com/poliitika/people) | One person with a verified link to at least one direct public election | [EE: 25,235](https://github.com/poliitika/people/blob/main/data/ee.json) · [FI: 484](https://github.com/poliitika/people/blob/main/data/fi.json) · [LV: 200](https://github.com/poliitika/people/blob/main/data/lv.json) · [LT: 273](https://github.com/poliitika/people/blob/main/data/lt.json) |
+| [Candidacies](https://github.com/poliitika/candidacies) | One parliamentary candidacy, or in Estonia also a municipal or European Parliament candidacy | [EE: 38,644](https://github.com/poliitika/candidacies/blob/main/data/ee.json) · [FI: 1,600](https://github.com/poliitika/candidacies/blob/main/data/fi.json) · [LV: 300](https://github.com/poliitika/candidacies/blob/main/data/lv.json) · [LT: 1,122](https://github.com/poliitika/candidacies/blob/main/data/lt.json) |
+| [People](https://github.com/poliitika/people) | One person with a verified link to at least one direct public election | [EE: 25,235](https://github.com/poliitika/people/blob/main/data/ee.json) · [FI: 484](https://github.com/poliitika/people/blob/main/data/fi.json) · [LV: 200](https://github.com/poliitika/people/blob/main/data/lv.json) · [LT: 300](https://github.com/poliitika/people/blob/main/data/lt.json) |
 
 ## Connecting the datasets
 
@@ -48,7 +48,7 @@ Each country link opens a JSON file on `main`. The number is the record count, n
 
 ## Using data in production
 
-For initial election outcomes, pin [elections](https://github.com/poliitika/elections/tree/62fcc476044e603df5cb551a07a7d3d6cfedd7f6), [people](https://github.com/poliitika/people/tree/5a11a0beb03b42ca1e70c72dfd47493665010341) and [candidacies](https://github.com/poliitika/candidacies/tree/d5792c45bea4e54ef84d19600ad4623e815d9a38) together. For other data, choose a [versioned release](https://github.com/poliitika/.github/blob/main/docs/RELEASES.md) per dataset. If there is no release, pin a reviewed commit instead of tracking `main`. Download the country files you need, verify their SHA-256 checksums and read them locally. See the [elections examples](https://github.com/poliitika/elections/blob/main/docs/USAGE.md) for PHP, Node.js and Python. No API key is required.
+For initial election outcomes, pin [elections](https://github.com/poliitika/elections/tree/62fcc476044e603df5cb551a07a7d3d6cfedd7f6), [people](https://github.com/poliitika/people/tree/12b967d1459d13cde46879e7dc765853a21366fb) and [candidacies](https://github.com/poliitika/candidacies/tree/cb4b104babb648bc7ebdc0061a095dfb607689db) together. For other data, choose a [versioned release](https://github.com/poliitika/.github/blob/main/docs/RELEASES.md) per dataset. If there is no release, pin a reviewed commit instead of tracking `main`. Download the country files you need, verify their SHA-256 checksums and read them locally. See the [elections examples](https://github.com/poliitika/elections/blob/main/docs/USAGE.md) for PHP, Node.js and Python. No API key is required.
 
 ## Reading and contributing data
 
