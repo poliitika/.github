@@ -95,6 +95,16 @@ class TimelineTest(unittest.TestCase):
             row['additional_seat'] = {**seat, **change}
             with self.assertRaisesRegex(ValueError, 'additional seat'):
                 timeline('lv', self.data)
+        del seat['party_id']
+        row['results']['other_lists'] = [{'name': 'List A'}]
+        row['additional_seat'] = dict(seat, other_list_name='List A')
+        event, = [e for e in timeline('lv', self.data)['events'] if e['type'] == 'additional_seat']
+        self.assertEqual(event['other_list_name'], 'List A')
+        self.assertNotIn('party_id', event)
+        for change in [{}, dict(other_list_name='List B'), dict(other_list_name='List A', party_id='lv:reg:A')]:
+            row['additional_seat'] = {**seat, **change}
+            with self.assertRaisesRegex(ValueError, 'additional seat'):
+                timeline('lv', self.data)
 
     def test_referendum_is_one_event_per_poll(self):
         baseline = timeline('lv', self.data)

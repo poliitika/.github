@@ -46,7 +46,12 @@ def timeline(country, snapshots):
                 dates = [(row['election_date'], 'european_parliament_election', 'election_date', None)]
                 if 'additional_seat' in row:
                     seat = row['additional_seat']
-                    if (seat['effective_on'] <= row['election_date'] or seat['party_id'] not in row.get('results', {}).get('parties', {})
+                    results = row.get('results', {})
+                    if 'party_id' in seat:
+                        matched = 'other_list_name' not in seat and seat['party_id'] in results.get('parties', {})
+                    else:
+                        matched = sum(g['name'] == seat.get('other_list_name') for g in results.get('other_lists', [])) == 1
+                    if (not matched or seat['effective_on'] <= row.get('election_end_date', row['election_date'])
                             or not set(seat['sources']).issubset(data['sources'])):
                         raise ValueError(f'Inconsistent additional seat for {key}')
                     dates.append((seat['effective_on'], 'additional_seat', 'additional_seat', seat))
@@ -119,7 +124,8 @@ def timeline(country, snapshots):
                 if kind == 'party_name_change':
                     event['previous_name'] = period['name']
                 elif kind == 'additional_seat':
-                    event['party_id'] = period['party_id']
+                    field_name = 'party_id' if 'party_id' in period else 'other_list_name'
+                    event[field_name] = period[field_name]
                     event['sources'] = period['sources']
                 elif period:
                     event['partners'] = period['partners']
