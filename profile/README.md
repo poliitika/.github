@@ -2,7 +2,7 @@
 
 Compare election results and parliamentary terms in Estonia (EE), Finland (FI), Latvia (LV) and Lithuania (LT). The individual results also cover the [2024 European Parliament elections](https://github.com/poliitika/elections/blob/main/docs/EP-2024.md) in 26 countries. The Estonian datasets also cover referendums, cabinets and parties.
 
-The [person index](https://github.com/poliitika/people) links 27,136 people to 31,888 candidacies in 81 elections. The [candidacy dataset](https://github.com/poliitika/candidacies) covers 42,945 candidacies in 83 elections. Of 13,322 initial wins, 9,831 link to 6,705 people.
+The [person index](https://github.com/poliitika/people) links 27,136 people to 31,908 candidacies in 81 elections. The [candidacy dataset](https://github.com/poliitika/candidacies) covers 42,945 candidacies in 83 elections. Of 13,322 initial wins, 9,851 link to 6,705 people.
 
 | Elections | Initial mandates | Linked to a person |
 | --- | ---: | ---: |
@@ -16,12 +16,12 @@ The [person index](https://github.com/poliitika/people) links 27,136 people to 3
 | Latvian Saeima, 2010–2026 | 600 | 313 |
 | Lithuanian Seimas, 1996–2024 | 1,122 | 300 |
 | [European Parliament outside Estonia, 2014](https://github.com/poliitika/elections#european-parliament-in-2014) | 21 | 16 |
-| [European Parliament outside Estonia, 2019](https://github.com/poliitika/elections#european-parliament-in-2019) | 341 | 259 |
+| [European Parliament outside Estonia, 2019](https://github.com/poliitika/elections#european-parliament-in-2019) | 341 | 279 |
 | [European Parliament outside Estonia, 2024](https://github.com/poliitika/elections#european-parliament-in-2024) | 617 | 604 |
 
 The [2014 European Parliament inventory](https://github.com/poliitika/elections/blob/main/docs/EP-2014.md) covers all 28 countries. We verified 27 of the 751 initial winners in Estonia, Finland and Latvia. Of these, 22 link to people.
 
-The [2019 European Parliament inventory](https://github.com/poliitika/elections/blob/main/docs/EP-2019.md) covers all 28 countries. We verified 347 of the 751 initial winners across 17 countries. Of these, 265 link to people. Sweden’s 20 seats have aggregate results only. The additional seats from February 2020 are separate.
+The [2019 European Parliament inventory](https://github.com/poliitika/elections/blob/main/docs/EP-2019.md) covers all 28 countries. We verified 347 of the 751 initial winners across 17 countries. Of these, 285 link to people. Sweden’s 20 seats have aggregate results only. The additional seats from February 2020 are separate.
 
 The [2024 European Parliament inventory](https://github.com/poliitika/elections/blob/main/docs/EP-2024.md) covers the polling dates and seats for all 27 countries. We verified 624 of 720 initial winners across 26 countries. Of those, 611 link to people. Another 13 results await identity checks and 96 seats await individual results.
 
@@ -57,7 +57,7 @@ Each country link opens a JSON file on `main`. The number is the record count, n
 
 ## Using data in production
 
-For initial election outcomes, pin [elections](https://github.com/poliitika/elections/tree/784a1772edccb84e608b8e56772e75586523e3ee), [people](https://github.com/poliitika/people/tree/aa83b052d57538bb7c7b6a2a747364dc61d92276) and [candidacies](https://github.com/poliitika/candidacies/tree/6dc726d49205d1a9d4f24e88323d30130be5581f) together. For other data, choose a [versioned release](https://github.com/poliitika/.github/blob/main/docs/RELEASES.md) per dataset. If there is no release, pin a reviewed commit instead of tracking `main`. Download the country files you need, verify their SHA-256 checksums and read them locally. See the [elections examples](https://github.com/poliitika/elections/blob/main/docs/USAGE.md) for PHP, Node.js and Python. No API key is required.
+For initial election outcomes, pin [elections](https://github.com/poliitika/elections/tree/8d8bb93132cf7e27a9499e858c5c22fc380228ae), [people](https://github.com/poliitika/people/tree/242893836041d768990a70b41c468940b02ab197) and [candidacies](https://github.com/poliitika/candidacies/tree/df735b0121bda5895b88dcf90797ab68399d8179) together. For other data, choose a [versioned release](https://github.com/poliitika/.github/blob/main/docs/RELEASES.md) per dataset. If there is no release, pin a reviewed commit instead of tracking `main`. Download the country files you need, verify their SHA-256 checksums and read them locally. See the [elections examples](https://github.com/poliitika/elections/blob/main/docs/USAGE.md) for PHP, Node.js and Python. No API key is required.
 
 ## Reading and contributing data
 
