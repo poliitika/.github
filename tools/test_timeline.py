@@ -29,6 +29,21 @@ class TimelineTest(unittest.TestCase):
         self.assertEqual(events[1]['record_id'], key)
         self.assertNotIn('term_id', events[1])
 
+    def test_european_poll_without_a_national_parliament_snapshot(self):
+        data = {'elections': self.data['elections']}
+        polls = data['elections']['elections']
+        with self.assertRaisesRegex(ValueError, 'Missing parliamentary'):
+            timeline('lv', data)
+        polls.clear()
+        polls['lv:election:european-parliament:2024'] = {'election_date': '2024-06-08'}
+        result = timeline('lv', data)
+        self.assertEqual(list(result['inputs']), ['elections'])
+        event, = result['events']
+        self.assertEqual(event['type'], 'european_parliament_election')
+        polls['lv:election:assembly:1920'] = {'assembly_id': 'lv:assembly:example'}
+        with self.assertRaisesRegex(ValueError, 'Missing parliamentary'):
+            timeline('lv', data)
+
     def test_runoff_uses_original_election_without_a_second_term(self):
         runoff = {'election_date': '2024-01-08'}
         self.election['mixed_member'] = {'runoff': runoff}

@@ -19,13 +19,17 @@ def timeline(country, snapshots):
     events = []
     sources = {}
     collections = dict(DATES)
+    if 'terms' not in snapshots:
+        if any('term_id' in row or 'assembly_id' in row for row in snapshots['elections']['elections'].values()):
+            raise ValueError('Missing parliamentary snapshot for linked elections')
+        del collections['terms']
     if 'governments' not in snapshots:
         del collections['governments']
     if 'parties' in snapshots:
         collections['parties'] = {'registered_on': 'party_registration', 'deregistered_on': 'party_deregistration'}
     if 'referendums' in snapshots:
         collections['referendums'] = {'referendum_date': 'referendum'}
-    if 'assemblies' in snapshots['terms']:
+    if 'assemblies' in snapshots.get('terms', {}):
         collections['assemblies'] = {'start_date': 'assembly_start', 'end_date': 'assembly_end'}
     for collection, fields in collections.items():
         data = snapshots['terms' if collection == 'assemblies' else collection]
@@ -149,8 +153,8 @@ def build(root, country):
     if not re.fullmatch('[a-z]{2}', country):
         raise ValueError('Expected a two-letter lowercase country code')
     snapshots = {}
-    optional = ('governments', 'parties', 'referendums')
-    for name in ('elections', 'parliaments', *optional):
+    optional = ('parliaments', 'governments', 'parties', 'referendums')
+    for name in ('elections', *optional):
         repo = root / name
         path = repo / 'data' / f'{country}.json'
         if name in optional and not path.is_file():

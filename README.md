@@ -30,13 +30,13 @@ In `people`, the hook also blocks people in a staged country file without a reci
 
 ## Institutional timeline
 
-With matching local `elections` and `parliaments` checkouts alongside this repository, run from their parent directory:
+Run from the parent directory of the local checkouts. Every country needs its `elections` file. National parliamentary and assembly elections also require the corresponding `parliaments` file.
 
 ```sh
 python3 -B .github/tools/timeline.py ee
 ```
 
-The command validates both country snapshots and includes `governments`, `parties` and `referendums` independently when their country files are available. An absent collection is not evidence that no events took place. Check `inputs` for coverage. It writes JSON to standard output. It does not update any repository. `inputs` contains each collection's `retrieved_on` and `sources`. `events` is ordered by date, type and record ID. Use `collection` and `record_id` to find the original record. Relevant `flags` follow the event.
+The command validates the country snapshots and includes `parliaments`, `governments`, `parties` and `referendums` when their files are available. Check `inputs` for coverage. It writes JSON to standard output. It does not update any repository. `inputs` contains each collection's `retrieved_on` and `sources`. `events` is ordered by date, type and record ID. Use `collection` and `record_id` to find the original record. Relevant `flags` follow the event.
 
 - `party_registration` and `party_deregistration` are legal entity register dates. `party_merger` records a dated successor link, one event per predecessor. Use `successor_id` and `kind` to distinguish a new entity from an absorption. Merger and deletion dates can differ. `party_name_change` gives the `previous_name` on the date it was replaced, without guessing a ballot label. Undated links and names do not generate events.
 - `parliamentary_election` includes `term_id`. A matching term must exist and its polling date, if given, must agree. Polling day is not emitted twice. A later `parliamentary_runoff` uses the same election ID without creating a second term link. After an annulment or insufficient turnout, each `parliamentary_rerun` and optional `parliamentary_rerun_runoff` also refers to the original election. Check `mixed_member.rerun` and any `mixed_member.later_reruns` for the dates and districts.
