@@ -2,7 +2,7 @@
 
 Compare election results and parliamentary terms in Estonia (EE), Finland (FI), Latvia (LV) and Lithuania (LT). The individual results also cover the [2024 European Parliament elections](https://github.com/poliitika/elections/blob/main/docs/EP-2024.md) in 26 countries. The Estonian datasets also cover referendums, cabinets and parties.
 
-The [person index](https://github.com/poliitika/people) links 26,918 people to 31,378 candidacies in 63 elections. The [candidacy dataset](https://github.com/poliitika/candidacies) covers 42,583 candidacies in 65 elections. Of 12,960 initial wins, 9,321 link to 6,487 people.
+The [person index](https://github.com/poliitika/people) links 26,918 people to 31,391 candidacies in 64 elections. The [candidacy dataset](https://github.com/poliitika/candidacies) covers 42,583 candidacies in 65 elections. Of 12,960 initial wins, 9,334 link to 6,487 people.
 
 | Elections | Initial mandates | Linked to a person |
 | --- | ---: | ---: |
@@ -15,9 +15,9 @@ The [person index](https://github.com/poliitika/people) links 26,918 people to 3
 | Finnish Eduskunta, 1995–2023 | 1,600 | 869 |
 | Latvian Saeima, 2010–2026 | 600 | 311 |
 | Lithuanian Seimas, 1996–2024 | 1,122 | 300 |
-| [European Parliament outside Estonia, 2024](https://github.com/poliitika/elections#european-parliament-in-2024) | 617 | 590 |
+| [European Parliament outside Estonia, 2024](https://github.com/poliitika/elections#european-parliament-in-2024) | 617 | 603 |
 
-The [2024 European Parliament inventory](https://github.com/poliitika/elections/blob/main/docs/EP-2024.md) covers the polling dates and seats for all 27 countries. We verified 624 of 720 initial winners across 26 countries. Of those, 597 link to people. Another 27 results await identity checks and 96 seats await individual results.
+The [2024 European Parliament inventory](https://github.com/poliitika/elections/blob/main/docs/EP-2024.md) covers the polling dates and seats for all 27 countries. We verified 624 of 720 initial winners across 26 countries. Of those, 610 link to people. Another 14 results await identity checks and 96 seats await individual results.
 
 The [2017 council results](https://github.com/poliitika/people/blob/main/docs/COVERAGE.md#municipal-councils-in-2017) identify the winning entries in all 79 councils. Linking them to people in other elections requires independent evidence.
 
@@ -51,7 +51,7 @@ Each country link opens a JSON file on `main`. The number is the record count, n
 
 ## Using data in production
 
-For initial election outcomes, pin [elections](https://github.com/poliitika/elections/tree/1b39d475d84d1ec2830c8916fb418d21c3b6791f), [people](https://github.com/poliitika/people/tree/cfe1042e6602b074e9bfecdd5098158f50a000bf) and [candidacies](https://github.com/poliitika/candidacies/tree/a560a45ad0d2c250e84e916422c76eac6747894b) together. For other data, choose a [versioned release](https://github.com/poliitika/.github/blob/main/docs/RELEASES.md) per dataset. If there is no release, pin a reviewed commit instead of tracking `main`. Download the country files you need, verify their SHA-256 checksums and read them locally. See the [elections examples](https://github.com/poliitika/elections/blob/main/docs/USAGE.md) for PHP, Node.js and Python. No API key is required.
+For initial election outcomes, pin [elections](https://github.com/poliitika/elections/tree/ea8e0bab54f61c85c16832ec86e1861c0bae70b6), [people](https://github.com/poliitika/people/tree/c269c9655eda361124c72ee6b504911778dd0968) and [candidacies](https://github.com/poliitika/candidacies/tree/ccd6e2a37e8dbc0641e4f95b071f2dd3b54507d5) together. For other data, choose a [versioned release](https://github.com/poliitika/.github/blob/main/docs/RELEASES.md) per dataset. If there is no release, pin a reviewed commit instead of tracking `main`. Download the country files you need, verify their SHA-256 checksums and read them locally. See the [elections examples](https://github.com/poliitika/elections/blob/main/docs/USAGE.md) for PHP, Node.js and Python. No API key is required.
 
 ## Reading and contributing data
 
